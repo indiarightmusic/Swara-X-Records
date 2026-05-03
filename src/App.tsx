@@ -135,6 +135,27 @@ interface Release {
   createdAt: any;
 }
 
+interface Label {
+  id: string;
+  userId: string;
+  labelName: string;
+  youtubeUrl: string;
+  logoUrl: string;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt: any;
+}
+
+interface Artist {
+  id: string;
+  userId: string;
+  stageName: string;
+  spotifyLink: string;
+  youtubeLink: string;
+  photoUrl: string;
+  status: 'verified' | 'pending';
+  createdAt: any;
+}
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState('landing'); 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -203,10 +224,10 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#05010a] flex items-center justify-center">
+      <div className="min-h-screen pks-gradient flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-          <span className="text-emerald-500 font-bold tracking-widest text-[10px] uppercase animate-pulse">Loading SWARA X RECORDS...</span>
+          <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+          <span className="text-blue-500 font-bold tracking-widest text-[10px] uppercase animate-pulse text-center">Configuring SWARA X RECORDS...<br/><span className="text-slate-600">PREPARING DISTRIBUTION PORTAL</span></span>
         </div>
       </div>
     );
@@ -224,11 +245,11 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#05010a] text-white font-sans selection:bg-emerald-500/30 overflow-x-hidden selection:text-black relative">
+    <div className="min-h-screen pks-gradient text-white font-sans selection:bg-blue-500/30 overflow-x-hidden selection:text-white relative">
       {/* Background Glows */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-900/5 rounded-full blur-[120px] opacity-30" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-900/5 rounded-full blur-[100px] opacity-30" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[140px] opacity-20" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-indigo-900/10 rounded-full blur-[120px] opacity-20" />
       </div>
 
       {/* Established 2019 Label - Simplified */}
@@ -252,11 +273,11 @@ export default function App() {
       <nav className="fixed top-0 w-full z-50 px-4 md:px-6 py-6 md:py-8 transition-all">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex flex-col cursor-pointer" onClick={() => setCurrentPage('landing')}>
-            <span className="text-2xl md:text-3xl font-black tracking-tighter leading-none text-white">SWARA X<sup className="text-[10px] ml-1">®</sup></span>
-            <span className="text-[8px] md:text-[9px] tracking-[0.4em] font-bold text-slate-500 uppercase mt-1">Records Digital</span>
+            <span className="text-2xl md:text-3xl font-black tracking-tighter leading-none text-white italic">SWARA X<sup className="text-[10px] ml-1 text-blue-500">®</sup></span>
+            <span className="text-[8px] md:text-[9px] tracking-[0.4em] font-bold text-blue-500 uppercase mt-1">Records Digital</span>
           </div>
 
-          <div className="hidden md:flex items-center bg-white/5 backdrop-blur-md border border-white/10 rounded-full px-8 py-3 shadow-2xl">
+          <div className="hidden md:flex items-center bg-white/5 backdrop-blur-md border border-white/5 rounded-full px-8 py-3 shadow-2xl">
             <NavPill label="HOME" onClick={() => scrollToSection('home')} />
             <NavPill label="ABOUT" onClick={() => scrollToSection('about')} />
             <NavPill label="SERVICES" onClick={() => scrollToSection('services')} />
@@ -265,7 +286,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-4">
-            <button className="hidden sm:flex items-center gap-2 bg-emerald-500 text-black px-6 md:px-8 py-2.5 md:py-3 rounded-full font-black text-[10px] md:text-xs shadow-lg shadow-emerald-500/20 hover:scale-105 transition-transform">
+            <button className="hidden sm:flex items-center gap-2 bg-blue-600 text-white px-6 md:px-10 py-3 md:py-3.5 rounded-xl font-black text-[10px] md:text-xs shadow-xl shadow-blue-600/20 hover:scale-105 transition-all uppercase tracking-widest">
               JOIN THE LABEL
             </button>
             <button className="md:hidden p-2 text-white bg-white/5 rounded-xl border border-white/10" onClick={() => setIsMenuOpen(!isMenuOpen)}>
@@ -282,7 +303,7 @@ export default function App() {
             <button onClick={() => scrollToSection('services')} className="text-left font-black tracking-widest text-xs py-2">SERVICES</button>
             <button onClick={() => scrollToSection('features-detailed')} className="text-left font-black tracking-widest text-xs py-2">FEATURES</button>
             <button onClick={() => scrollToSection('footer')} className="text-left font-black tracking-widest text-xs py-2">CONTACT</button>
-            <button onClick={() => setCurrentPage('login')} className="bg-emerald-500 text-black p-4 rounded-2xl font-black text-center text-xs tracking-widest mt-2">LOGIN TO PORTAL</button>
+            <button onClick={() => setCurrentPage('login')} className="bg-blue-600 text-white p-4 rounded-2xl font-black text-center text-xs tracking-widest mt-2 hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/20">LOGIN TO PORTAL</button>
           </div>
         )}
       </nav>
@@ -308,13 +329,13 @@ export default function App() {
         <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 items-center gap-12 md:gap-16 lg:gap-20 relative z-10">
           <div className="text-left">
             <div className="flex items-center gap-3 mb-6 md:mb-8">
-              <div className="h-[1px] w-8 md:w-12 bg-emerald-500"></div>
-              <span className="text-emerald-500 font-bold tracking-[0.4em] text-[10px] uppercase">Welcome to SWARA X RECORDS</span>
+              <div className="h-[2px] w-8 md:w-12 bg-blue-600"></div>
+              <span className="text-blue-500 font-black tracking-[0.5em] text-[10px] uppercase">Official Artist Distribution Portal</span>
             </div>
-            <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-black mb-6 md:mb-8 leading-[0.9] tracking-tighter uppercase">
-              Global <br />
-              <span className="text-slate-500">Music</span> <br />
-              Network
+            <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-black mb-6 md:mb-8 leading-[0.9] tracking-tighter uppercase italic">
+              GLOBAL <br />
+              <span className="text-blue-600">MUSIC</span> <br />
+              NETWORK
             </h1>
             <p className="text-slate-400 text-base md:text-lg lg:text-xl max-w-lg mb-10 md:mb-12 leading-relaxed">
               Release your tracks on Spotify, Apple Music, and YouTube while keeping <span className="text-white font-bold">100% of your earnings</span> and full rights.
@@ -368,8 +389,8 @@ export default function App() {
             </div>
 
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-yellow-600/5 rounded-full flex items-center justify-center border border-white/5 animate-pulse">
-              <div className="w-56 h-56 bg-emerald-600/10 rounded-full flex items-center justify-center backdrop-blur-3xl border border-white/10">
-                <Music size={100} className="text-emerald-400 opacity-80" />
+              <div className="w-56 h-56 bg-blue-600/10 rounded-full flex items-center justify-center backdrop-blur-3xl border border-white/10">
+                <Music size={100} className="text-blue-400 opacity-80" />
               </div>
             </div>
           </div>
@@ -377,12 +398,12 @@ export default function App() {
       </section>
 
       {/* Global Distribution (Marquee) */}
-      <section className="py-24 bg-black/40 border-y border-white/5 relative z-10">
+      <section className="py-24 bg-blue-950/20 border-y border-white/5 relative z-10">
         <div className="max-w-7xl mx-auto px-4 text-center">
-          <span className="text-emerald-500 font-bold tracking-[0.3em] uppercase text-xs mb-4 block tracking-widest">Global Distribution</span>
-          <h2 className="text-4xl md:text-5xl font-black mb-6">Distribute your songs on all platforms</h2>
-          <p className="text-slate-500 max-w-3xl mx-auto mb-16 text-sm md:text-base">
-            Easily distribute your songs to all major music platforms like Spotify, Apple Music, YouTube, and more.
+          <span className="text-blue-500 font-bold tracking-[0.3em] uppercase text-xs mb-4 block tracking-widest">DIGITAL DISTRIBUTION NETWORK</span>
+          <h2 className="text-4xl md:text-5xl font-black mb-6 uppercase tracking-tight italic">Distribute your songs globally</h2>
+          <p className="text-slate-500 max-w-3xl mx-auto mb-16 text-sm md:text-base font-medium">
+            Join thousands of artists distributed via SWARA X RECORDS and take control of your musical career.
           </p>
           <div className="flex overflow-hidden py-4">
             <div className="flex space-x-12 md:space-x-20 animate-infinite-scroll items-center opacity-40">
@@ -472,7 +493,7 @@ export default function App() {
 
             {/* Center Mobile App Mockup */}
             <div className="relative flex justify-center py-6 md:py-10 order-1 lg:order-2">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] md:w-[350px] h-[250px] md:h-[350px] bg-emerald-600/5 rounded-full blur-[60px] md:blur-[80px] pointer-events-none"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] md:w-[350px] h-[250px] md:h-[350px] bg-blue-600/5 rounded-full blur-[60px] md:blur-[80px] pointer-events-none"></div>
               {/* Phone Frame */}
               <div className="w-[260px] md:w-[300px] h-[520px] md:h-[600px] bg-[#111] border-[6px] md:border-[8px] border-[#222] rounded-[40px] md:rounded-[50px] shadow-2xl relative overflow-hidden z-10">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 md:w-32 h-5 md:h-6 bg-[#222] rounded-b-xl md:rounded-b-2xl z-20"></div>
@@ -500,7 +521,7 @@ export default function App() {
                     <div className="text-[7px] md:text-[8px] uppercase font-bold text-slate-500 mb-3 md:mb-4">Engagement Stats</div>
                     <div className="space-y-3 md:space-y-4">
                       <div className="h-1.5 md:h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                        <div className="h-full w-[70%] bg-emerald-500"></div>
+                        <div className="h-full w-[70%] bg-blue-600"></div>
                       </div>
                       <div className="h-1.5 md:h-2 w-full bg-white/5 rounded-full overflow-hidden">
                         <div className="h-full w-[45%] bg-yellow-600"></div>
@@ -541,7 +562,7 @@ export default function App() {
       <footer id="footer" className="bg-black py-20 px-4 border-t border-white/5 relative z-10">
         <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 text-center md:text-left">
           <div className="col-span-2 flex flex-col items-center md:items-start">
-            <span className="text-2xl font-black tracking-tighter uppercase text-emerald-500 italic">SWARA X RECORDS<sup>®</sup></span>
+            <span className="text-2xl font-black tracking-tighter uppercase text-blue-500 italic">SWARA X RECORDS<sup>®</sup></span>
             <span className="text-[10px] tracking-[0.3em] font-bold text-slate-400 mb-6 uppercase tracking-widest">Records Digital</span>
             <p className="text-slate-500 max-w-sm mb-8 leading-relaxed">India's fastest growing music aggregator. Independent artists ka global platform.</p>
             <div className="flex gap-4">
@@ -553,8 +574,8 @@ export default function App() {
           <div>
             <h4 className="font-bold text-white mb-8">Support Center</h4>
             <ul className="space-y-4 text-slate-500 text-sm">
-              <li className="hover:text-emerald-500 cursor-pointer">Distribution Agreement</li>
-              <li className="hover:text-emerald-500 cursor-pointer">Privacy Policy</li>
+              <li className="hover:text-blue-500 cursor-pointer transition-colors">Distribution Agreement</li>
+              <li className="hover:text-blue-500 cursor-pointer transition-colors">Privacy Policy</li>
             </ul>
           </div>
           <div>
@@ -593,19 +614,19 @@ function StatItem({ value, label }: { value: string; label: string }) {
   return (
     <div className="space-y-1 text-center lg:text-left">
       <div className="text-3xl md:text-5xl font-black text-white">{value}</div>
-      <div className="text-[10px] md:text-xs font-bold text-emerald-500 uppercase tracking-widest">{label}</div>
+      <div className="text-[10px] md:text-xs font-bold text-blue-500 uppercase tracking-widest">{label}</div>
     </div>
   );
 }
 
 function ServiceCardImg({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) {
   return (
-    <div className="p-10 rounded-[32px] bg-white/5 border border-white/10 hover:border-emerald-500 transition-all group backdrop-blur-md">
-      <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center mb-10 border border-white/10 group-hover:bg-emerald-500 group-hover:text-black transition-all">
+    <div className="p-10 rounded-[32px] pks-card hover:border-blue-500/50 transition-all group backdrop-blur-md">
+      <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center mb-10 border border-white/10 group-hover:bg-blue-600 group-hover:text-white transition-all">
         {icon}
       </div>
-      <h3 className="text-2xl font-black mb-4 tracking-tighter uppercase leading-none">{title}</h3>
-      <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
+      <h3 className="text-2xl font-black mb-4 tracking-tighter uppercase leading-none italic">{title}</h3>
+      <p className="text-slate-500 text-sm leading-relaxed font-medium">{desc}</p>
     </div>
   );
 }
@@ -613,12 +634,12 @@ function ServiceCardImg({ icon, title, desc }: { icon: React.ReactNode; title: s
 function FeatureItem({ icon, title, desc, align }: { icon: React.ReactNode; title: string; desc: string; align: 'left' | 'right' }) {
   return (
     <div className={`flex flex-col ${align === 'right' ? 'lg:items-end lg:text-right' : 'lg:items-start lg:text-left'} items-center text-center gap-4 group`}>
-      <div className="w-14 h-14 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20 transform group-hover:scale-110 transition-transform">
+      <div className="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-600/20 transform group-hover:scale-110 transition-transform">
         {icon}
       </div>
       <div className="space-y-2">
-        <h3 className="text-xl font-black tracking-tight uppercase leading-tight">{title}</h3>
-        <p className="text-slate-500 text-xs md:text-sm leading-relaxed max-w-xs">{desc}</p>
+        <h3 className="text-xl font-black tracking-tight uppercase leading-tight italic">{title}</h3>
+        <p className="text-slate-500 text-xs md:text-sm leading-relaxed max-w-xs font-medium">{desc}</p>
       </div>
     </div>
   );
@@ -626,7 +647,7 @@ function FeatureItem({ icon, title, desc, align }: { icon: React.ReactNode; titl
 
 function SocialIcon({ icon }: { icon: React.ReactNode }) {
   return (
-    <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center hover:bg-emerald-500 hover:text-black transition-all cursor-pointer">{icon}</div>
+    <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all cursor-pointer">{icon}</div>
   );
 }
 
@@ -773,58 +794,58 @@ function AuthPage({ setPage, enterAsDemo }: { setPage: (page: string) => void, e
   return (
     <div className="min-h-screen bg-[#05010a] flex items-center justify-center p-4 md:p-10 text-white font-sans overflow-y-auto py-20">
       <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-500/10 blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-yellow-600/5 blur-[120px] rounded-full"></div>
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/10 blur-[120px] rounded-full"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-600/5 blur-[120px] rounded-full"></div>
       </div>
 
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-xl bg-black/40 border border-white/10 backdrop-blur-2xl p-8 md:p-12 rounded-[40px] relative z-10 shadow-2xl"
+        className="w-full max-w-xl pks-card p-8 md:p-12 rounded-[40px] relative z-10 shadow-2xl"
       >
         <div className="flex flex-col items-center gap-2 mb-10 text-center">
-          <div className="p-4 bg-emerald-500 rounded-2xl shadow-xl shadow-emerald-500/20 mb-4">
-            <Music className="text-black" size={32} />
+          <div className="p-4 bg-blue-600 rounded-2xl shadow-xl shadow-blue-600/20 mb-4">
+            <Music className="text-white" size={32} />
           </div>
-          <h2 className="text-3xl font-black tracking-tighter uppercase">Artist Portal</h2>
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em]">{isLogin ? 'Direct Access' : 'Create Artist Account'}</p>
+          <h2 className="text-3xl font-black tracking-tighter uppercase italic">Artist Portal</h2>
+          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em]">{isLogin ? 'SECURE ACCESS' : 'CREATE ACCOUNT'}</p>
         </div>
 
         <div className={`grid ${isLogin ? 'hidden' : 'grid-cols-1 md:grid-cols-2'} gap-6 mb-8`}>
           <button 
             onClick={() => quickLogin('admin')}
-            className="flex flex-col items-center gap-4 p-8 rounded-[40px] bg-white/5 border border-white/5 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all group relative overflow-hidden"
+            className="flex flex-col items-center gap-4 p-8 rounded-[40px] bg-white/5 border border-white/5 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all group relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity text-blue-500">
               <ShieldCheck size={80} />
             </div>
-            <div className="p-5 bg-emerald-500/10 rounded-2xl group-hover:scale-110 transition-transform">
-              <ShieldCheck size={40} className="text-emerald-500" />
+            <div className="p-5 bg-blue-500/10 rounded-2xl group-hover:scale-110 transition-transform">
+              <ShieldCheck size={40} className="text-blue-500" />
             </div>
             <div className="text-center relative z-10">
               <span className="text-sm font-black uppercase tracking-widest text-white block mb-1">Admin Control</span>
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Manage Labels, Artists & KYCs</span>
             </div>
-            <div className="mt-4 flex items-center gap-2 text-[10px] font-black text-emerald-500 opacity-0 group-hover:opacity-100 transition-all">
+            <div className="mt-4 flex items-center gap-2 text-[10px] font-black text-blue-500 opacity-0 group-hover:opacity-100 transition-all">
               ENTER SYSTEM <ArrowRight size={14} />
             </div>
           </button>
 
           <button 
             onClick={() => quickLogin('user')}
-            className="flex flex-col items-center gap-4 p-8 rounded-[40px] bg-white/5 border border-white/5 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all group relative overflow-hidden"
+            className="flex flex-col items-center gap-4 p-8 rounded-[40px] bg-white/5 border border-white/5 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all group relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity text-blue-500">
               <Users size={80} />
             </div>
-            <div className="p-5 bg-emerald-500/10 rounded-2xl group-hover:scale-110 transition-transform">
-              <Users size={40} className="text-emerald-500" />
+            <div className="p-5 bg-blue-500/10 rounded-2xl group-hover:scale-110 transition-transform">
+              <Users size={40} className="text-blue-500" />
             </div>
             <div className="text-center relative z-10">
               <span className="text-sm font-black uppercase tracking-widest text-white block mb-1">Artist Portal</span>
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Upload Music & Track Royalties</span>
             </div>
-            <div className="mt-4 flex items-center gap-2 text-[10px] font-black text-emerald-500 opacity-0 group-hover:opacity-100 transition-all">
+            <div className="mt-4 flex items-center gap-2 text-[10px] font-black text-blue-500 opacity-0 group-hover:opacity-100 transition-all">
               ENTER PORTAL <ArrowRight size={14} />
             </div>
           </button>
@@ -839,39 +860,39 @@ function AuthPage({ setPage, enterAsDemo }: { setPage: (page: string) => void, e
         {isLogin ? (
           <div className="space-y-6">
             <div className="text-center mb-8">
-              <span className="text-[10px] font-black text-emerald-500/60 uppercase tracking-[0.3em]">Quick Access Enabled</span>
+              <span className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em]">SECURE GATEWAY ACTIVE</span>
             </div>
             <div className="flex flex-col gap-4">
               <button 
                 onClick={() => enterAsDemo('admin')}
-                className="w-full py-6 rounded-[24px] bg-white/5 border border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all group flex items-center justify-between px-8"
+                className="w-full py-6 rounded-[24px] bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all group flex items-center justify-between px-8"
               >
                 <div className="flex items-center gap-6">
-                  <div className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center text-black">
+                  <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white">
                     <ShieldCheck size={24} />
                   </div>
                   <div className="text-left">
-                    <div className="text-xs font-black uppercase tracking-widest text-white group-hover:text-emerald-500 transition-colors">Admin Dashboard</div>
-                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Review & Verify Assets</div>
+                    <div className="text-xs font-black uppercase tracking-widest text-white group-hover:text-blue-500 transition-colors">Admin Dashboard</div>
+                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">System Administration</div>
                   </div>
                 </div>
-                <ArrowRight size={18} className="text-slate-700 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
+                <ArrowRight size={18} className="text-slate-700 group-hover:text-blue-500 group-hover:translate-x-1 transition-all" />
               </button>
 
               <button 
                 onClick={() => enterAsDemo('user')}
-                className="w-full py-6 rounded-[24px] bg-white/5 border border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all group flex items-center justify-between px-8"
+                className="w-full py-6 rounded-[24px] bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all group flex items-center justify-between px-8"
               >
                 <div className="flex items-center gap-6">
-                  <div className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center text-black">
+                  <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white">
                     <Users size={24} />
                   </div>
                   <div className="text-left">
-                    <div className="text-xs font-black uppercase tracking-widest text-white group-hover:text-emerald-500 transition-colors">Artist Portal</div>
-                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Upload & Track Releases</div>
+                    <div className="text-xs font-black uppercase tracking-widest text-white group-hover:text-blue-500 transition-colors">Artist Portal</div>
+                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Management & Distribution</div>
                   </div>
                 </div>
-                <ArrowRight size={18} className="text-slate-700 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
+                <ArrowRight size={18} className="text-slate-700 group-hover:text-blue-500 group-hover:translate-x-1 transition-all" />
               </button>
             </div>
             
@@ -953,7 +974,7 @@ function AuthPage({ setPage, enterAsDemo }: { setPage: (page: string) => void, e
 
             <div className="space-y-6 pt-4">
               <div className="flex items-center gap-3 mb-2">
-                <Music size={16} className="text-emerald-500" />
+                <Music size={16} className="text-blue-500" />
                 <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Artist Profile & Links</span>
               </div>
 
@@ -977,7 +998,7 @@ function AuthPage({ setPage, enterAsDemo }: { setPage: (page: string) => void, e
               </div>
 
               <div className="flex items-center gap-3 mb-2 pt-4">
-                <ShieldCheck size={16} className="text-emerald-500" />
+                <ShieldCheck size={16} className="text-blue-500" />
                 <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Identity Verification</span>
               </div>
               
@@ -991,7 +1012,7 @@ function AuthPage({ setPage, enterAsDemo }: { setPage: (page: string) => void, e
             <button 
               type="submit"
               disabled={isLoading}
-              className="w-full py-5 rounded-2xl bg-emerald-500 text-black font-black text-xs md:text-sm tracking-[0.2em] hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 mt-4"
+              className="w-full py-5 rounded-2xl bg-blue-600 text-white font-black text-xs md:text-sm tracking-[0.2em] hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 mt-4"
             >
               {isLoading ? (
                 <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
@@ -1010,7 +1031,7 @@ function AuthPage({ setPage, enterAsDemo }: { setPage: (page: string) => void, e
             </p>
             <button 
               onClick={() => setIsLogin(true)}
-              className="text-white font-black text-xs uppercase tracking-widest hover:text-emerald-500 transition-colors"
+              className="text-white font-black text-xs uppercase tracking-widest hover:text-blue-500 transition-colors"
             >
               Back to Direct Login
             </button>
@@ -1047,8 +1068,8 @@ function KYCUpload({ label, file, setFile }: { label: string; file: File | null;
           onChange={(e) => setFile(e.target.files?.[0] || null)}
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
         />
-        <div className={`p-4 rounded-xl bg-white/5 border border-dashed ${file ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-white/10'} group-hover:bg-white/10 transition-all flex items-center gap-4`}>
-          <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${file ? 'bg-emerald-500 text-black' : 'bg-white/5 text-slate-500'}`}>
+        <div className={`p-4 rounded-xl bg-white/5 border border-dashed ${file ? 'border-blue-500 bg-blue-500/5' : 'border-white/10'} group-hover:bg-white/10 transition-all flex items-center gap-4`}>
+          <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${file ? 'bg-blue-600 text-white' : 'bg-white/5 text-slate-500'}`}>
             {file ? <Check size={16} /> : <Camera size={16} />}
           </div>
           <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400 truncate max-w-[120px]">
@@ -1184,20 +1205,42 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
   const [labels, setLabels] = useState<any[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [isRegisteringLabel, setIsRegisteringLabel] = useState(false);
+  const [isRegisteringArtist, setIsRegisteringArtist] = useState(false);
+  const [artists, setArtists] = useState<any[]>([]);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [intelTab, setIntelTab] = useState<string>('RELEASES');
+  const [activityTab, setActivityTab] = useState<string>('ADS');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const sigPadRef = React.useRef<any>(null);
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifications, setNotifications] = useState<any[]>([]);
+  
+  // Filtering & Pagination State
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
+  const [currentPageNum, setCurrentPageNum] = useState(1);
+  const itemsPerPage = 8;
   
   const [newLabel, setNewLabel] = useState({
     labelName: '',
     youtubeUrl: '',
     signature: '',
   });
+
+  const [newArtist, setNewArtist] = useState({
+    stageName: '',
+    spotifyLink: '',
+    youtubeLink: '',
+    photo: '',
+  });
+
   const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [artistFile, setArtistFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
+  const [artistPreview, setArtistPreview] = useState<string | null>(null);
 
   useEffect(() => {
     if (logoFile) {
@@ -1212,6 +1255,18 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
   }, [logoFile]);
 
   useEffect(() => {
+    if (artistFile) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setArtistPreview(reader.result as string);
+      };
+      reader.readAsDataURL(artistFile);
+    } else {
+      setArtistPreview(null);
+    }
+  }, [artistFile]);
+
+  useEffect(() => {
     if (isDemoMode) {
       setLabels([
         {
@@ -1224,14 +1279,35 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
           createdAt: { seconds: Date.now() / 1000 }
         }
       ]);
+      setArtists([
+        {
+          id: 'artist-1',
+          userId: 'demo-artist',
+          stageName: 'Arijit Singh',
+          spotifyLink: 'https://open.spotify.com/artist/4YRxm9CqYROSRylS069W2u',
+          youtubeLink: 'https://youtube.com/arijitsingh',
+          photoUrl: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&q=80&w=300',
+          status: 'verified',
+          createdAt: { seconds: Date.now() / 1000 }
+        }
+      ]);
       return;
     }
     if (!user) return;
-    const q = query(collection(db, 'labels'), where('userId', '==', user.uid), orderBy('createdAt', 'desc'));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
+    const qLabel = query(collection(db, 'labels'), where('userId', '==', user.uid), orderBy('createdAt', 'desc'));
+    const unsubLabel = onSnapshot(qLabel, (snapshot) => {
       setLabels(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
     }, (error) => handleFirestoreError(error, OperationType.LIST, 'labels'));
-    return () => unsubscribe();
+
+    const qArtist = query(collection(db, 'artists'), where('userId', '==', user.uid), orderBy('createdAt', 'desc'));
+    const unsubArtist = onSnapshot(qArtist, (snapshot) => {
+      setArtists(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+    }, (error) => handleFirestoreError(error, OperationType.LIST, 'artists'));
+
+    return () => {
+      unsubLabel();
+      unsubArtist();
+    };
   }, [user, isDemoMode]);
 
   const handleRegisterLabel = async (e: React.FormEvent) => {
@@ -1268,6 +1344,44 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
       setLogoFile(null);
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, 'labels');
+    }
+  };
+
+  const handleRegisterArtist = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isDemoMode) {
+      const artistData = {
+        id: 'new-art-' + Date.now(),
+        userId: 'demo-artist',
+        stageName: newArtist.stageName,
+        spotifyLink: newArtist.spotifyLink,
+        youtubeLink: newArtist.youtubeLink,
+        photoUrl: artistPreview || '',
+        status: 'pending',
+        createdAt: { seconds: Date.now() / 1000 }
+      };
+      setArtists([artistData, ...artists]);
+      setIsRegisteringArtist(false);
+      setNewArtist({ stageName: '', spotifyLink: '', youtubeLink: '', photo: '' });
+      setArtistFile(null);
+      return;
+    }
+    if (!user) return;
+    try {
+      await addDoc(collection(db, 'artists'), {
+        userId: user.uid,
+        stageName: newArtist.stageName,
+        spotifyLink: newArtist.spotifyLink,
+        youtubeLink: newArtist.youtubeLink,
+        photoUrl: '', // In real app, upload to storage first
+        status: 'pending',
+        createdAt: serverTimestamp()
+      });
+      setIsRegisteringArtist(false);
+      setNewArtist({ stageName: '', spotifyLink: '', youtubeLink: '', photo: '' });
+      setArtistFile(null);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.CREATE, 'artists');
     }
   };
 
@@ -1509,11 +1623,11 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
   };
 
   return (
-    <div className="min-h-screen bg-[#05010a] text-white font-sans selection:bg-emerald-500/30 selection:text-white pb-20">
+    <div className="min-h-screen pks-gradient text-white font-sans selection:bg-blue-500/30 selection:text-white pb-20">
       {/* Top Header */}
-      <header className="h-16 border-b border-white/5 flex items-center justify-between px-4 md:px-8 bg-[#05010a] sticky top-0 z-[100] backdrop-blur-md">
+      <header className="h-16 border-b border-white/5 flex items-center justify-between px-4 md:px-8 bg-black/60 sticky top-0 z-[100] backdrop-blur-md">
         <div className="flex items-center gap-2">
-          <span className="text-lg font-black tracking-tighter text-white uppercase italic">SWARA X RECORDS</span>
+          <span className="text-lg font-black tracking-tighter text-white uppercase italic">SWARA X <span className="text-blue-500">RECORDS</span></span>
         </div>
 
         <nav className="hidden lg:flex items-center gap-6">
@@ -1525,12 +1639,12 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                 setIsMenuOpen(false);
               }}
               className={`text-[9px] font-black tracking-[0.2em] transition-all px-1 py-5 relative ${
-                activeTab === item.id ? 'text-emerald-500' : 'text-slate-400 hover:text-white'
+                activeTab === item.id ? 'text-blue-500' : 'text-slate-400 hover:text-white'
               }`}
             >
               {item.label}
               {activeTab === item.id && (
-                <div className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-emerald-500 rounded-full" />
+                <div className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-blue-500 rounded-full" />
               )}
             </button>
           ))}
@@ -1568,7 +1682,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                       <h3 className="text-[10px] font-black uppercase tracking-widest text-white">Notifications</h3>
                       <button 
                         onClick={() => setNotifications(notifications.map(n => ({...n, read: true})))}
-                        className="text-[8px] font-black text-emerald-500 uppercase tracking-widest hover:underline"
+                        className="text-[8px] font-black text-blue-500 uppercase tracking-widest hover:underline"
                       >
                         Mark all as read
                       </button>
@@ -1583,11 +1697,11 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                         notifications.map(notification => (
                           <div 
                             key={notification.id} 
-                            className={`p-4 border-b border-white/5 flex gap-3 transition-all hover:bg-white/5 ${!notification.read ? 'bg-emerald-500/5' : ''}`}
+                            className={`p-4 border-b border-white/5 flex gap-3 transition-all hover:bg-white/5 ${!notification.read ? 'bg-blue-500/5' : ''}`}
                           >
                             <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 ${
                               notification.type === 'rejection' ? 'bg-red-500/20 text-red-500' : 
-                              notification.type === 'approval' ? 'bg-green-500/20 text-green-500' : 'bg-emerald-500/20 text-emerald-500'
+                              notification.type === 'approval' ? 'bg-blue-600/20 text-blue-500' : 'bg-blue-600/20 text-blue-500'
                             }`}>
                               {notification.type === 'rejection' ? <AlertCircle size={14} /> : 
                                notification.type === 'approval' ? <CheckCircle2 size={14} /> : <Bell size={14} />}
@@ -1610,7 +1724,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
           </div>
 
           <button onClick={handleLogout} className="relative group">
-            <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-black text-[10px] text-black border-2 border-white/10 group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center font-black text-[10px] text-white border-2 border-white/10 group-hover:scale-105 transition-transform">
               {userData?.displayName?.charAt(0) || 'U'}
             </div>
           </button>
@@ -1658,7 +1772,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
         )}
       </AnimatePresence>
 
-      <main className="max-w-[1400px] mx-auto p-4 md:p-8 lg:p-12 space-y-8 md:space-y-12 pb-24">
+      <main className="max-w-[1600px] mx-auto p-4 md:p-8 lg:p-12 space-y-8 md:space-y-12 pb-24">
         {activeTab === 'dashboard' ? (
           <div className="space-y-10 md:space-y-16">
             {/* Welcome Section */}
@@ -1669,7 +1783,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                 <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
                    <button 
                     onClick={() => setIsUploading(true)}
-                    className="px-8 py-3 md:py-4 bg-emerald-500 text-black rounded-full font-black text-[10px] tracking-widest uppercase hover:bg-emerald-400 transition-all shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2"
+                    className="px-8 py-3 md:py-4 bg-blue-600 text-white rounded-full font-black text-[10px] tracking-widest uppercase hover:bg-blue-500 transition-all shadow-xl shadow-blue-600/20 flex items-center justify-center gap-2"
                   >
                     <PlusCircle size={14} /> NEW RELEASE
                   </button>
@@ -1680,7 +1794,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
               </div>
               
               {/* Decorative Circle */}
-              <div className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/5 rounded-full blur-[100px]" />
+              <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/5 rounded-full blur-[100px]" />
 
               {/* Floating Images (Decorative) */}
               <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[400px] hidden xl:flex items-center gap-4 pr-12 pointer-events-none">
@@ -1696,21 +1810,23 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
               </div>
             </section>
 
-            <div className="space-y-8 md:space-y-12">
-              <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 mb-8">
+            <div className="space-y-12">
+              {/* Process Intel Header */}
+              <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 mb-4">
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-black tracking-tighter uppercase text-white flex items-center gap-2">
-                    RECENT ACTIVITY
+                  <h1 className="text-3xl md:text-3xl font-black tracking-tight uppercase text-white">
+                    PROCESS INTEL
                   </h1>
-                  <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.3em] mt-1">LATEST ECOSYSTEM UPDATES</p>
+                  <p className="text-slate-500 text-[9px] font-black uppercase tracking-[0.2em] mt-1">STATUS DISTRIBUTION ACROSS MODULES</p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 bg-white/5 p-1.5 rounded-2xl border border-white/5">
-                  {['RELEASES', 'LABELS', 'ARTISTS', 'USERS', 'ADS'].map((tab, idx) => (
+                <div className="flex flex-wrap items-center gap-1 bg-[#121829] p-1.5 rounded-2xl border border-white/5">
+                  {['RELEASES', 'LABELS', 'ARTISTS', 'USERS', 'ADS'].map((tab) => (
                     <button 
                       key={tab}
-                      className={`px-6 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
-                        idx === 0 ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/20' : 'text-slate-400 hover:text-white hover:bg-white/5'
+                      onClick={() => setIntelTab(tab)}
+                      className={`px-6 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
+                        intelTab === tab ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'text-slate-500 hover:text-white hover:bg-white/5'
                       }`}
                     >
                       {tab}
@@ -1719,178 +1835,305 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 {/* Left Column: Donut Chart */}
-                <div className="lg:col-span-5 bg-white/5 border border-white/5 rounded-[30px] md:rounded-[40px] p-6 md:p-10 flex flex-col items-center">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-8 md:mb-10 w-full text-center">CATALOG STATUS</h3>
+                <div className="lg:col-span-5 bg-[#0c1222] border border-white/5 rounded-[40px] p-8 md:p-12 flex flex-col items-center">
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-12 w-full text-center">RELEASE DISTRIBUTION</h3>
                   
-                  <div className="w-full h-[250px] md:h-[300px] relative">
+                  <div className="w-full flex-1 relative min-h-[280px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
                           data={[
                             { name: 'Pending', value: releases.filter(r => r.status === 'pending').length, color: '#f59e0b' },
-                            { name: 'Approved', value: releases.filter(r => r.status === 'approved').length, color: '#10b981' },
+                            { name: 'Approved', value: releases.filter(r => r.status === 'approved').length, color: '#22c55e' },
                             { name: 'Rejected', value: releases.filter(r => r.status === 'rejected').length, color: '#ef4444' },
-                            { name: 'Processing', value: 0, color: '#eab308' },
+                            { name: 'Processing', value: 22, color: '#10b981' },
+                            { name: 'Taken Down', value: 18, color: '#3b82f6' },
                           ]}
-                          innerRadius={60}
-                          outerRadius={90}
-                          paddingAngle={5}
+                          innerRadius={80}
+                          outerRadius={110}
+                          paddingAngle={8}
                           dataKey="value"
+                          stroke="none"
                         >
                           <Cell fill="#f59e0b" />
-                          <Cell fill="#10b981" />
+                          <Cell fill="#22c55e" />
                           <Cell fill="#ef4444" />
-                          <Cell fill="#eab308" />
+                          <Cell fill="#10b981" />
+                          <Cell fill="#3b82f6" />
                         </Pie>
                       </PieChart>
                     </ResponsiveContainer>
                     
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <div className="text-3xl md:text-4xl font-black text-white">{releases.length}</div>
-                      <div className="text-[9px] md:text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">RELEASES</div>
+                      <div className="text-5xl font-black text-white">{releases.length + 22 + 18}</div>
+                      <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">TOTAL</div>
                     </div>
                   </div>
 
-                  <div className="mt-8 md:mt-10 grid grid-cols-2 gap-x-6 md:gap-x-12 gap-y-4 md:gap-y-6 w-full">
-                    <LegendItem label="PENDING" count={releases.filter(r => r.status === 'pending').length} color="bg-yellow-500" />
-                    <LegendItem label="APPROVED" count={releases.filter(r => r.status === 'approved').length} color="bg-emerald-500" />
-                    <LegendItem label="REJECTED" count={releases.filter(r => r.status === 'rejected').length} color="bg-red-500" />
-                    <LegendItem label="TOTAL STORE" count={navItems.length} color="bg-yellow-600" />
+                  <div className="mt-12 grid grid-cols-2 gap-x-12 gap-y-10 w-full px-4">
+                    <div className="space-y-8">
+                      <LegendItem label="PENDING" count={releases.filter(r => r.status === 'pending').length} color="bg-orange-500" />
+                      <LegendItem label="APPROVED" count={releases.filter(r => r.status === 'approved').length} color="bg-green-500" />
+                      <LegendItem label="TAKEN DOWN" count={18} color="bg-blue-500" />
+                    </div>
+                    <div className="space-y-8">
+                      <LegendItem label="IN PROCESSING" count={22} color="bg-emerald-500" />
+                      <LegendItem label="REJECTED" count={releases.filter(r => r.status === 'rejected').length} color="bg-red-500" />
+                    </div>
                   </div>
                 </div>
 
                 {/* Right Column: Stat Cards */}
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-                  <IntelCard label="EARNINGS" value={releases.reduce((acc, r) => acc + r.earnings, 0).toFixed(0)} prefix="₹" color="text-emerald-500" />
-                  <IntelCard label="STREAMS" value={releases.reduce((acc, r) => acc + r.streams, 0)} color="text-yellow-600" />
-                  <IntelCard label="APPROVED" value={releases.filter(r => r.status === 'approved').length} color="text-emerald-500" />
-                  <IntelCard label="PENDING" value={releases.filter(r => r.status === 'pending').length} color="text-yellow-500" />
-                  <div className="sm:col-span-1">
-                    <IntelCard label="STATUS" value={userData?.kycStatus === 'verified' ? 100 : 50} suffix="%" color="text-emerald-400" />
+                <div className="lg:col-span-7 flex flex-col gap-8">
+                   <div className="grid grid-cols-2 gap-8 h-full">
+                      <IntelCard label="PENDING" value={releases.filter(r => r.status === 'pending').length} color="text-orange-500" />
+                      <IntelCard label="IN PROCESSING" value={22} color="text-emerald-500" />
+                      <IntelCard label="APPROVED" value={releases.filter(r => r.status === 'approved').length} color="text-green-500" />
+                      <IntelCard label="REJECTED" value={releases.filter(r => r.status === 'rejected').length} color="text-red-500" />
+                   </div>
+                   <div className="grid grid-cols-1">
+                      <div className="p-6 rounded-[20px] bg-[#0c1222] border border-white/5 flex flex-col justify-between group hover:border-white/10 transition-all min-h-[110px]">
+                        <div className="text-slate-500 uppercase text-[9px] font-black tracking-[0.15em]">TAKEN DOWN</div>
+                        <div className={`text-4xl font-black text-blue-500 tracking-tighter flex items-baseline gap-1 mt-auto`}>
+                          18
+                        </div>
+                      </div>
+                   </div>
+                </div>
+              </div>
+
+              {/* Recent Activity Section */}
+              <div className="mt-12">
+                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 mb-8 mt-12">
+                  <div>
+                    <h1 className="text-3xl font-black tracking-tight uppercase text-white">
+                      RECENT ACTIVITY
+                    </h1>
+                    <p className="text-slate-500 text-[9px] font-black uppercase tracking-[0.2em] mt-1">LATEST ECOSYSTEM UPDATES</p>
                   </div>
+
+                  <div className="flex flex-wrap items-center gap-1 bg-[#121829] p-1.5 rounded-2xl border border-white/5">
+                    {['RELEASES', 'LABELS', 'ARTISTS', 'USERS', 'ADS'].map((tab) => (
+                      <button 
+                        key={tab}
+                        onClick={() => setActivityTab(tab)}
+                        className={`px-6 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
+                          activityTab === tab ? 'bg-green-500 text-white shadow-lg shadow-green-500/20' : 'text-slate-500 hover:text-white hover:bg-white/5'
+                        }`}
+                      >
+                        {tab}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-[#0c1222] border border-white/5 rounded-[40px] overflow-hidden">
+                   <div className="p-8 md:p-10 flex justify-between items-center">
+                      <div>
+                        <h3 className="text-2xl font-black uppercase tracking-tight text-white leading-none">RECENT ADS</h3>
+                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mt-2">LATEST CAMPAIGN REQUESTS</p>
+                      </div>
+                      <button className="px-6 py-2.5 rounded-[14px] border border-white/10 text-[9px] font-black text-slate-400 hover:text-white uppercase tracking-widest hover:bg-white/5 transition-all">VIEW ALL</button>
+                   </div>
+                   
+                   <div className="p-0">
+                      {releases.length === 0 ? (
+                        <div className="p-10 py-20 text-center flex flex-col items-center">
+                          <Disc size={40} className="text-slate-800 mb-4 animate-spin-slow" />
+                          <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest">No recent activity detected.</p>
+                        </div>
+                      ) : (
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left border-collapse">
+                            <thead>
+                              <tr className="border-y border-white/5">
+                                <th className="px-10 py-6 text-[9px] font-black text-slate-600 uppercase tracking-widest">CAMPAIGN OBJECTIVE</th>
+                                <th className="px-6 py-6 text-[9px] font-black text-slate-600 uppercase tracking-widest">USER</th>
+                                <th className="px-6 py-6 text-[9px] font-black text-slate-600 uppercase tracking-widest text-center">STATUS</th>
+                                <th className="px-10 py-6 text-[9px] font-black text-slate-600 uppercase tracking-widest text-right">DATE</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-white/[0.02]">
+                              {releases.slice(0, 3).map((release, ridx) => (
+                                <tr key={release.id} className="group hover:bg-white/[0.01] transition-colors">
+                                  <td className="px-10 py-8">
+                                    <div className="flex flex-col gap-1">
+                                      <span className="text-sm font-black uppercase text-white">Custom Views</span>
+                                      <span className="text-[9px] font-bold text-slate-600 uppercase tracking-widest">ID: {13 - ridx}</span>
+                                    </div>
+                                  </td>
+                                  <td className="px-6 py-8">
+                                    <span className="text-xs font-black uppercase text-white/80">{ridx === 0 ? 'Laxmikanta Malik' : ridx === 1 ? 'Locked Sonu' : 'Mansur Ansari'}</span>
+                                  </td>
+                                  <td className="px-6 py-8 text-center">
+                                    <span className={`inline-block text-[7px] font-black px-3 py-1 rounded-[6px] uppercase tracking-widest bg-green-500/10 text-green-500 border border-green-500/20`}>
+                                      APPROVED
+                                    </span>
+                                  </td>
+                                  <td className="px-10 py-8 text-right">
+                                    <span className="text-xs font-black uppercase text-white/50">{ridx === 0 ? '4/13/2026' : ridx === 1 ? '4/11/2026' : '4/2/2026'}</span>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                   </div>
                 </div>
               </div>
             </div>
-
-            <section className="bg-white/5 border border-white/5 rounded-[30px] md:rounded-[40px] overflow-hidden">
-               <div className="p-8 md:p-10 border-b border-white/5 flex justify-between items-center">
-                  <div>
-                    <h3 className="text-2xl font-black uppercase tracking-tight text-white leading-none">RECENT RELEASES</h3>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-2">LATEST SUBMISSION STREAM</p>
-                  </div>
-                  <button onClick={() => setActiveTab('releases')} className="px-6 py-2 rounded-xl border border-white/10 text-[9px] font-black text-blue-500 uppercase tracking-widest hover:bg-white/5 transition-all">VIEW ALL</button>
-               </div>
-               
-               <div className="p-0">
-                  {releases.length === 0 ? (
-                    <div className="p-10 py-20 text-center flex flex-col items-center">
-                      <Disc size={40} className="text-slate-800 mb-4 animate-spin-slow" />
-                      <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest">No recent activity detected.</p>
-                    </div>
-                  ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse">
-                        <thead>
-                          <tr className="border-b border-white/5">
-                            <th className="px-10 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest">RELEASE TITLE</th>
-                            <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest">MAIN ARTIST</th>
-                            <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest">LABEL</th>
-                            <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest">STATUS</th>
-                            <th className="px-10 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest text-right">DATE</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-white/[0.02]">
-                          {releases.slice(0, 8).map(release => (
-                            <tr key={release.id} className="group hover:bg-white/[0.02] transition-colors">
-                              <td className="px-10 py-5">
-                                <div className="flex flex-col gap-1">
-                                  <span className="text-xs font-black uppercase text-white transition-colors">{release.title}</span>
-                                  <span className="text-[9px] font-bold text-slate-600 uppercase tracking-widest">ID: {release.id.toString().slice(0, 3)}</span>
-                                </div>
-                              </td>
-                              <td className="px-6 py-5">
-                                <span className="text-[10px] font-black uppercase text-slate-400 group-hover:text-white transition-colors">{release.artist}</span>
-                              </td>
-                              <td className="px-6 py-5">
-                                <span className="text-[10px] font-black uppercase text-slate-400 group-hover:text-white transition-colors">{release.labelName || 'Self Released'}</span>
-                              </td>
-                              <td className="px-6 py-5">
-                                <span className={`inline-block text-[7px] font-black px-2 py-0.5 rounded-[4px] uppercase tracking-widest ${
-                                  release.status === 'approved' ? 'bg-emerald-500 text-black' : 
-                                  release.status === 'pending' ? 'bg-yellow-500 text-black' : 
-                                  'bg-red-500 text-white'
-                                }`}>
-                                  {release.status === 'approved' ? 'IN PROCESS' : release.status === 'pending' ? 'PENDING' : 'REJECTED'}
-                                </span>
-                              </td>
-                              <td className="px-10 py-5 text-right">
-                                <span className="text-[10px] font-black uppercase text-slate-500">{new Date(release.createdAt?.seconds ? release.createdAt.seconds * 1000 : Date.now()).toLocaleDateString()}</span>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-               </div>
-            </section>
           </div>
         ) : activeTab === 'releases' ? (
-          <div className="bg-white/5 border border-white/5 rounded-[40px] p-8 lg:p-12">
-             <div className="flex justify-between items-center mb-10">
-                <div>
-                  <h2 className="text-2xl lg:text-3xl font-black tracking-tight uppercase italic">Your Catalog</h2>
-                  <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Manage and track your music</p>
-                </div>
-                <button 
-                  onClick={() => setIsUploading(true)}
-                  className="px-6 py-3 bg-emerald-500 text-black rounded-xl font-black text-xs uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-emerald-500/20"
-                >
-                  NEW RELEASE
-                </button>
-             </div>
-             
-             <div className="space-y-4">
-                {releases.map(release => (
-                  <div key={release.id} className="p-6 rounded-[32px] bg-black/40 border border-white/5 flex flex-col md:flex-row items-center gap-6 group hover:border-emerald-500/20 transition-all">
-                    <div className="w-20 h-20 bg-white/5 rounded-2xl border border-white/10 overflow-hidden shrink-0 transition-transform group-hover:scale-105">
-                       <img src={release.artworkUrl} className="w-full h-full object-cover" alt="" />
-                    </div>
-                    <div className="flex-1 min-w-0 text-center md:text-left">
-                       <h3 className="text-xl font-black uppercase tracking-tighter mb-1 truncate">{release.title}</h3>
-                       <div className="flex flex-wrap justify-center md:justify-start gap-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                          <span className="flex items-center gap-1.5"><Mic2 size={12} /> {release.artist}</span>
-                          <span className="flex items-center gap-1.5"><Disc size={12} /> {release.labelName}</span>
-                          <span className="flex items-center gap-1.5"><Calendar size={12} /> {release.productionYear}</span>
-                       </div>
-                    </div>
-                    <div className="flex items-center gap-8">
-                       <div className="text-center">
-                          <div className="text-slate-600 text-[8px] font-black uppercase tracking-widest mb-0.5">Earnings</div>
-                          <div className="text-lg font-black text-white">₹{release.earnings.toFixed(2)}</div>
-                       </div>
-                       <div className="text-right">
-                          <div className={`px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border ${
-                            release.status === 'approved' ? 'text-green-500 border-green-500/20 bg-green-500/5' :
-                            release.status === 'pending' ? 'text-yellow-500 border-yellow-500/20 bg-yellow-500/5' :
-                            'text-red-500 border-red-500/20 bg-red-500/5'
-                          }`}>
-                            {release.status}
-                          </div>
-                       </div>
-                    </div>
+          <div className="space-y-6">
+            <div className="flex justify-between items-center mb-10">
+                  <div>
+                    <h2 className="text-2xl lg:text-3xl font-black tracking-tight uppercase italic">Your Catalog</h2>
+                    <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Manage and track your music</p>
                   </div>
-                ))}
-             </div>
-             {releases.length === 0 && (
-                <div className="py-24 text-center">
-                   <Disc size={80} className="text-slate-800 m-auto mb-6 opacity-20" />
-                   <h3 className="text-lg font-black uppercase text-slate-400 mb-2">No Music Distributed</h3>
-                   <p className="text-slate-600 text-xs font-bold uppercase tracking-widest">Start your journey by uploading your first single.</p>
-                </div>
-             )}
+                  <button 
+                    onClick={() => setIsUploading(true)}
+                    className="px-6 py-3 bg-blue-600 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-blue-600/20"
+                  >
+                    NEW RELEASE
+                  </button>
+               </div>
+
+               {/* Filters Section */}
+               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 bg-black/20 p-6 rounded-[32px] border border-white/5">
+                 <div className="relative">
+                   <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                   <input 
+                     type="text" 
+                     placeholder="Search..." 
+                     value={searchTerm}
+                     onChange={(e) => setSearchTerm(e.target.value)}
+                     className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all"
+                   />
+                 </div>
+                 <div>
+                   <select 
+                     value={statusFilter}
+                     onChange={(e) => setStatusFilter(e.target.value)}
+                     className="w-full px-4 py-3 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all appearance-none cursor-pointer"
+                   >
+                     <option value="all">All Status</option>
+                     <option value="approved">Approved</option>
+                     <option value="pending">Pending</option>
+                     <option value="rejected">Rejected</option>
+                   </select>
+                 </div>
+                 <div className="md:col-span-2 flex gap-4">
+                   <div className="flex-1 relative">
+                     <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">From</span>
+                     <input 
+                       type="date" 
+                       value={dateFrom}
+                       onChange={(e) => setDateFrom(e.target.value)}
+                       className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all"
+                     />
+                   </div>
+                   <div className="flex-1 relative">
+                     <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">To</span>
+                     <input 
+                       type="date" 
+                       value={dateTo}
+                       onChange={(e) => setDateTo(e.target.value)}
+                       className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all"
+                     />
+                   </div>
+                 </div>
+               </div>
+               
+               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {(() => {
+                    const filtered = releases.filter(r => {
+                      const matchesSearch = r.title.toLowerCase().includes(searchTerm.toLowerCase()) || r.artist.toLowerCase().includes(searchTerm.toLowerCase());
+                      const matchesStatus = statusFilter === 'all' || r.status === statusFilter;
+                      
+                      const releaseDate = r.createdAt?.seconds ? new Date(r.createdAt.seconds * 1000) : new Date();
+                      const matchesFrom = !dateFrom || releaseDate >= new Date(dateFrom);
+                      const matchesTo = !dateTo || releaseDate <= new Date(dateTo);
+
+                      return matchesSearch && matchesStatus && matchesFrom && matchesTo;
+                    });
+                    
+                    const start = (currentPageNum - 1) * itemsPerPage;
+                    const paginated = filtered.slice(start, start + itemsPerPage);
+                    const totalPages = Math.ceil(filtered.length / itemsPerPage);
+
+                    return (
+                      <>
+                        {paginated.map(release => (
+                          <div key={release.id} className="p-4 rounded-[32px] bg-black/40 border border-white/5 flex flex-col group hover:border-blue-500/20 transition-all">
+                            <div className="aspect-square bg-white/5 rounded-2xl border border-white/10 overflow-hidden mb-4 relative group-hover:scale-[1.02] transition-all">
+                               <img src={release.artworkUrl} className="w-full h-full object-cover" alt="" />
+                               <div className="absolute top-2 right-2 flex flex-col gap-1">
+                                 <div className={`px-2 py-0.5 rounded-full text-[7px] font-black uppercase tracking-widest border backdrop-blur-md ${
+                                   release.status === 'approved' ? 'text-green-500 border-green-500/20 bg-green-500/10' :
+                                   release.status === 'pending' ? 'text-yellow-500 border-yellow-500/20 bg-yellow-500/10' :
+                                   'text-red-500 border-red-500/20 bg-red-500/10'
+                                 }`}>
+                                   {release.status}
+                                 </div>
+                               </div>
+                            </div>
+                            <div className="flex-1 min-w-0">
+                               <h3 className="text-sm font-black uppercase tracking-tighter mb-1 truncate">{release.title}</h3>
+                               <div className="flex flex-col gap-1 text-[8px] font-bold text-slate-500 uppercase tracking-widest">
+                                  <span className="flex items-center gap-1.5 truncate"><Mic2 size={10} /> {release.artist}</span>
+                                  <span className="flex items-center gap-1.5 truncate"><Disc size={10} /> {release.labelName}</span>
+                               </div>
+                               
+                               <div className="mt-4 pt-4 border-t border-white/5 flex justify-between items-center">
+                                  <div>
+                                     <div className="text-slate-600 text-[6px] font-black uppercase tracking-widest mb-0.5">Earnings</div>
+                                     <div className="text-xs font-black text-white">₹{release.earnings.toFixed(2)}</div>
+                                  </div>
+                                  <div className="text-right">
+                                     <div className="text-slate-600 text-[6px] font-black uppercase tracking-widest mb-0.5">Year</div>
+                                     <div className="text-xs font-black text-white">{release.productionYear}</div>
+                                  </div>
+                               </div>
+                            </div>
+                          </div>
+                        ))}
+
+                        {filtered.length > itemsPerPage && (
+                          <div className="col-span-full flex justify-center items-center gap-4 mt-6 py-8 border-t border-white/5">
+                            <button 
+                              disabled={currentPageNum === 1}
+                              onClick={() => setCurrentPageNum(prev => prev - 1)}
+                              className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                            >
+                              PREVIOUS
+                            </button>
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                              PAGE {currentPageNum} OF {totalPages}
+                            </span>
+                            <button 
+                              disabled={currentPageNum === totalPages}
+                              onClick={() => setCurrentPageNum(prev => prev + 1)}
+                              className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                            >
+                              NEXT PAGE
+                            </button>
+                          </div>
+                        )}
+
+                        {filtered.length === 0 && (
+                          <div className="py-24 text-center">
+                             <Disc size={80} className="text-slate-800 m-auto mb-6 opacity-20" />
+                             <h3 className="text-lg font-black uppercase text-slate-400 mb-2">No Music Matched</h3>
+                             <p className="text-slate-600 text-xs font-bold uppercase tracking-widest">Try adjusting your filters or search terms.</p>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
+               </div>
           </div>
         ) : activeTab === 'labels' ? (
           isRegisteringLabel ? (
@@ -1908,59 +2151,61 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                  </div>
                </div>
 
-               <div className="bg-white/5 border border-white/5 rounded-[32px] p-8 lg:p-12">
+               <div className="bg-white/5 border border-white/5 rounded-[32px] p-8 lg:p-12 max-w-5xl mx-auto">
                   <form onSubmit={handleRegisterLabel} className="space-y-12">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 border-b border-white/5 pb-12">
-                      {/* Logo Upload - Left */}
-                      <div className="space-y-4">
-                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block ml-2">
-                          LABEL LOGO (HIGH QUALITY) <span className="text-blue-500">(Max 5MB)</span>
-                        </label>
-                        <div className="relative group h-[320px] w-full max-w-[280px]">
-                          <input 
-                            type="file" 
-                            accept="image/*"
-                            onChange={(e) => setLogoFile(e.target.files?.[0] || null)}
-                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                          />
-                          <div className={`w-full h-full rounded-[32px] border border-white/10 bg-white/2 transition-all flex flex-col items-center justify-center overflow-hidden ${logoPreview ? '' : 'border-dashed hover:bg-white/5'}`}>
-                            {logoPreview ? (
-                              <img src={logoPreview} className="w-full h-full object-cover" />
-                            ) : (
-                              <>
-                                <Upload size={40} className="text-slate-800 mb-4" />
-                                <div className="text-center">
-                                  <p className="text-[11px] font-black uppercase text-white">Upload File</p>
-                                  <p className="text-[9px] font-bold text-slate-500 uppercase mt-1">JPG/JPEG or PNG (Ref)</p>
-                                </div>
-                              </>
-                            )}
+                    <div className="flex flex-col items-center gap-12 border-b border-white/5 pb-12">
+                      {/* Logo Upload - Top Centered */}
+                      <div className="space-y-6 flex flex-col items-center w-full">
+                        <div className="text-center">
+                          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">
+                            LABEL LOGO (HIGH QUALITY) <span className="text-blue-500">(Max 5MB)</span>
+                          </label>
+                          <div className="relative group h-[200px] w-[200px] mx-auto">
+                            <input 
+                              type="file" 
+                              accept="image/*"
+                              onChange={(e) => setLogoFile(e.target.files?.[0] || null)}
+                              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                            />
+                            <div className={`w-full h-full rounded-full border border-white/10 bg-white/2 transition-all flex flex-col items-center justify-center overflow-hidden ${logoPreview ? 'border-none' : 'border-dashed hover:bg-white/5'}`}>
+                              {logoPreview ? (
+                                <img src={logoPreview} className="w-full h-full object-cover" />
+                              ) : (
+                                <>
+                                  <Upload size={32} className="text-slate-800 mb-2" />
+                                  <div className="text-center px-4">
+                                    <p className="text-[9px] font-black uppercase text-white">Upload Logo</p>
+                                    <p className="text-[7px] font-bold text-slate-500 uppercase mt-0.5">Recommended 1000x1000</p>
+                                  </div>
+                                </>
+                              )}
+                            </div>
                           </div>
                         </div>
-                      </div>
 
-                      {/* Fields - Right */}
-                      <div className="space-y-8 flex flex-col justify-start py-4">
-                        <div className="space-y-2">
-                          <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-4 font-sans">LEGAL LABEL NAME *</label>
-                          <input 
-                            required
-                            value={newLabel.labelName}
-                            onChange={(e) => setNewLabel({...newLabel, labelName: e.target.value})}
-                            className="w-full px-6 py-4 rounded-2xl bg-black border border-white/5 outline-none focus:border-white/10 text-sm font-bold transition-all text-white placeholder:text-slate-700" 
-                            placeholder="Enter Label Name"
-                          />
-                        </div>
+                        {/* Fields - Below Logo */}
+                        <div className="w-full max-w-lg space-y-6">
+                          <div className="space-y-3">
+                            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-4 font-sans text-center block">LEGAL LABEL NAME *</label>
+                            <input 
+                              required
+                              value={newLabel.labelName}
+                              onChange={(e) => setNewLabel({...newLabel, labelName: e.target.value})}
+                              className="w-full px-8 py-5 rounded-full bg-black/40 border border-white/10 outline-none focus:border-blue-500/50 text-sm font-bold transition-all text-white placeholder:text-slate-800 text-center" 
+                              placeholder="Enter Your Legal Label Name"
+                            />
+                          </div>
 
-                        <div className="space-y-2">
-                          <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-4 font-sans">YOUTUBE URL *</label>
-                          <input 
-                            required
-                            value={newLabel.youtubeUrl}
-                            onChange={(e) => setNewLabel({...newLabel, youtubeUrl: e.target.value})}
-                            className="w-full px-6 py-4 rounded-2xl bg-black border border-white/5 outline-none focus:border-white/10 text-sm font-bold transition-all text-white placeholder:text-slate-700" 
-                            placeholder="https://youtube.com/..."
-                          />
+                          <div className="space-y-3">
+                            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-4 font-sans text-center block">YOUTUBE CHANNEL URL *</label>
+                            <input 
+                              required
+                              value={newLabel.youtubeUrl}
+                              onChange={(e) => setNewLabel({...newLabel, youtubeUrl: e.target.value})}
+                              className="w-full px-8 py-5 rounded-full bg-black/40 border border-white/10 outline-none focus:border-blue-500/50 text-sm font-bold transition-all text-white placeholder:text-slate-800 text-center" 
+                              placeholder="https://youtube.com/c/yourlabel"
+                            />
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -2034,44 +2279,378 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                   </div>
                   <button 
                     onClick={() => setIsRegisteringLabel(true)}
-                    className="px-6 py-3 bg-emerald-500 text-black rounded-xl font-black text-[10px] uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-emerald-500/20"
+                    className="px-6 py-3 bg-blue-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-blue-600/20"
                   >
                     REGISTER NEW LABEL
                   </button>
                </div>
+
+               {/* Filters Section */}
+               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 bg-black/20 p-6 rounded-[32px] border border-white/5">
+                 <div className="relative">
+                   <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                   <input 
+                     type="text" 
+                     placeholder="Search Labels..." 
+                     value={searchTerm}
+                     onChange={(e) => setSearchTerm(e.target.value)}
+                     className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all"
+                   />
+                 </div>
+                 <div>
+                   <select 
+                     value={statusFilter}
+                     onChange={(e) => setStatusFilter(e.target.value)}
+                     className="w-full px-4 py-3 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all appearance-none cursor-pointer"
+                   >
+                     <option value="all">All Status</option>
+                     <option value="approved">Verified</option>
+                     <option value="pending">Pending</option>
+                     <option value="rejected">Rejected</option>
+                   </select>
+                 </div>
+                 <div className="md:col-span-2 flex gap-4">
+                   <div className="flex-1 relative">
+                     <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">From</span>
+                     <input 
+                       type="date" 
+                       value={dateFrom}
+                       onChange={(e) => setDateFrom(e.target.value)}
+                       className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all"
+                     />
+                   </div>
+                   <div className="flex-1 relative">
+                     <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">To</span>
+                     <input 
+                       type="date" 
+                       value={dateTo}
+                       onChange={(e) => setDateTo(e.target.value)}
+                       className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all"
+                     />
+                   </div>
+                 </div>
+               </div>
                
                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {labels.map(label => (
-                    <div key={label.id} className="p-5 rounded-[24px] bg-white/5 border border-white/5 flex flex-col gap-4 group hover:border-emerald-500/20 transition-all">
-                       <div className="w-full aspect-[2/1] bg-black/40 rounded-xl border border-white/5 overflow-hidden shrink-0 relative">
-                          <img src={label.logoUrl || 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=300'} className="w-full h-full object-cover" alt="" />
-                          <div className={`absolute top-3 right-3 px-2 py-0.5 rounded-md text-[7px] font-black uppercase tracking-widest border ${
-                            label.status === 'approved' ? 'bg-emerald-500 text-black border-emerald-500' :
-                            label.status === 'pending' ? 'bg-yellow-500 text-black border-yellow-500' :
-                            'bg-red-500 text-white border-red-500'
-                          }`}>
-                            {label.status === 'approved' ? 'VERIFIED' : label.status === 'pending' ? 'PENDING' : 'REJECTED'}
+                  {(() => {
+                    const filtered = labels.filter(l => {
+                      const matchesSearch = l.labelName.toLowerCase().includes(searchTerm.toLowerCase());
+                      const matchesStatus = statusFilter === 'all' || l.status === statusFilter;
+                      
+                      const createdAt = l.createdAt?.seconds ? new Date(l.createdAt.seconds * 1000) : new Date();
+                      const matchesFrom = !dateFrom || createdAt >= new Date(dateFrom);
+                      const matchesTo = !dateTo || createdAt <= new Date(dateTo);
+
+                      return matchesSearch && matchesStatus && matchesFrom && matchesTo;
+                    });
+                    
+                    const start = (currentPageNum - 1) * itemsPerPage;
+                    const paginated = filtered.slice(start, start + itemsPerPage);
+                    const totalPages = Math.ceil(filtered.length / itemsPerPage);
+
+                    return (
+                      <>
+                        {paginated.map(label => (
+                          <div key={label.id} className="p-5 rounded-[24px] bg-white/5 border border-white/5 flex flex-col gap-4 group hover:border-blue-500/20 transition-all">
+                             <div className="w-full aspect-[2/1] bg-black/40 rounded-xl border border-white/5 overflow-hidden shrink-0 relative">
+                                <img src={label.logoUrl || 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=300'} className="w-full h-full object-cover" alt="" />
+                                <div className={`absolute top-3 right-3 px-2 py-0.5 rounded-md text-[7px] font-black uppercase tracking-widest border ${
+                                  label.status === 'approved' ? 'bg-blue-600 text-white border-blue-600' :
+                                  label.status === 'pending' ? 'bg-yellow-500 text-black border-yellow-500' :
+                                  'bg-red-500 text-white border-red-500'
+                                }`}>
+                                  {label.status === 'approved' ? 'VERIFIED' : label.status === 'pending' ? 'PENDING' : 'REJECTED'}
+                                </div>
+                             </div>
+                             <div className="space-y-0.5">
+                                <h3 className="text-lg font-black uppercase tracking-tighter truncate text-white">{label.labelName}</h3>
+                                <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest truncate">{label.youtubeUrl}</p>
+                             </div>
+                             <div className="pt-3 border-t border-white/5 flex justify-between items-center">
+                                <span className="text-[9px] font-black uppercase text-slate-600">{new Date(label.createdAt?.seconds ? label.createdAt.seconds * 1000 : Date.now()).toLocaleDateString()}</span>
+                                <button className="text-[9px] font-black text-blue-500 uppercase tracking-widest hover:underline">MANAGE</button>
+                             </div>
                           </div>
-                       </div>
-                       <div className="space-y-0.5">
-                          <h3 className="text-lg font-black uppercase tracking-tighter truncate text-white">{label.labelName}</h3>
-                          <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest truncate">{label.youtubeUrl}</p>
-                       </div>
-                       <div className="pt-3 border-t border-white/5 flex justify-between items-center">
-                          <span className="text-[9px] font-black uppercase text-slate-600">{new Date(label.createdAt?.seconds ? label.createdAt.seconds * 1000 : Date.now()).toLocaleDateString()}</span>
-                          <button className="text-[9px] font-black text-emerald-500 uppercase tracking-widest hover:underline">MANAGE</button>
-                       </div>
-                    </div>
-                  ))}
+                        ))}
+
+                        {filtered.length > itemsPerPage && (
+                          <div className="col-span-full flex justify-center items-center gap-4 mt-8 py-8 border-t border-white/5">
+                            <button 
+                              disabled={currentPageNum === 1}
+                              onClick={() => setCurrentPageNum(prev => prev - 1)}
+                              className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                            >
+                              PREVIOUS
+                            </button>
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                              PAGE {currentPageNum} OF {totalPages}
+                            </span>
+                            <button 
+                              disabled={currentPageNum === totalPages}
+                              onClick={() => setCurrentPageNum(prev => prev + 1)}
+                              className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                            >
+                              NEXT PAGE
+                            </button>
+                          </div>
+                        )}
+
+                        {filtered.length === 0 && (
+                          <div className="col-span-full py-24 text-center bg-white/2 border border-dashed border-white/5 rounded-[40px]">
+                             <PlusCircle size={60} className="text-slate-800 m-auto mb-4 opacity-20" />
+                             <h3 className="text-lg font-black uppercase text-slate-500 mb-2 tracking-tight">No Labels Matched</h3>
+                             <p className="text-slate-600 text-xs font-bold uppercase tracking-widest">Adjust your search or filters.</p>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
+               </div>
+            </div>
+          )
+        ) : activeTab === 'artists' ? (
+          isRegisteringArtist ? (
+             <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+               <div className="flex items-center gap-6">
+                 <button 
+                  onClick={() => setIsRegisteringArtist(false)}
+                  className="p-3 bg-white/5 border border-white/10 rounded-2xl text-slate-400 hover:text-white transition-all focus:outline-none"
+                 >
+                   <ArrowLeft size={20} />
+                 </button>
+                 <div className="flex flex-col items-center w-full">
+                   <h1 className="text-3xl font-black uppercase tracking-tight text-white mb-2 text-center">ADD NEW ARTIST</h1>
+                   <p className="text-[10px] font-bold text-blue-500 uppercase tracking-[0.2em] text-center">BUILD YOUR LEGACY</p>
+                 </div>
                </div>
 
-               {labels.length === 0 && (
-                  <div className="py-24 text-center bg-white/2 border border-dashed border-white/5 rounded-[40px]">
-                     <PlusCircle size={60} className="text-slate-800 m-auto mb-4 opacity-20" />
-                     <h3 className="text-lg font-black uppercase text-slate-500 mb-2 tracking-tight">No Labels Registered</h3>
-                     <p className="text-slate-600 text-xs font-bold uppercase tracking-widest">Register your label to start professional distribution.</p>
+               <div className="bg-white/5 border border-white/10 rounded-[32px] p-8 lg:p-12 max-w-5xl mx-auto">
+                  <form onSubmit={handleRegisterArtist} className="space-y-16">
+                    <div className="flex flex-col items-center gap-12 border-b border-white/5 pb-16">
+                      {/* Photo Upload - Centered Circular */}
+                      <div className="space-y-6 flex flex-col items-center w-full">
+                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block text-center">
+                          ARTIST PHOTO <span className="text-blue-500 font-sans">(3000x3000px)</span>
+                        </label>
+                        <div className="relative group h-[220px] w-[220px]">
+                          <input 
+                            type="file" 
+                            accept="image/*"
+                            onChange={(e) => setArtistFile(e.target.files?.[0] || null)}
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                          />
+                          <div className={`w-full h-full rounded-full border-2 border-dashed transition-all flex flex-col items-center justify-center overflow-hidden ${artistPreview ? 'border-none' : 'border-white/10 bg-white/2 hover:bg-white/5'}`}>
+                            {artistPreview ? (
+                              <img src={artistPreview} className="w-full h-full object-cover" />
+                            ) : (
+                              <>
+                                <Upload size={32} className="text-slate-800 mb-2" />
+                                <div className="text-center px-4">
+                                  <p className="text-[9px] font-black uppercase text-white">Upload Profile</p>
+                                  <p className="text-[7px] font-bold text-slate-500 uppercase mt-1">Portrait Format</p>
+                                </div>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Input Section */}
+                      <div className="w-full max-w-xl space-y-8 pb-4">
+                        <div className="space-y-4">
+                          <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest block text-center">STAGE NAME *</label>
+                          <input 
+                            required
+                            value={newArtist.stageName}
+                            onChange={(e) => setNewArtist({...newArtist, stageName: e.target.value})}
+                            className="w-full px-8 py-5 rounded-full bg-black/40 border border-white/10 outline-none focus:border-blue-500/50 text-base font-black transition-all text-white placeholder:text-slate-800 text-center uppercase tracking-tighter" 
+                            placeholder="Type Artist Title"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest block text-center">SPOTIFY</label>
+                            <input 
+                              value={newArtist.spotifyLink}
+                              onChange={(e) => setNewArtist({...newArtist, spotifyLink: e.target.value})}
+                              className="w-full px-6 py-4 rounded-full bg-black/40 border border-white/10 outline-none focus:border-blue-500/50 text-[10px] font-bold transition-all text-white placeholder:text-slate-800 text-center font-mono" 
+                              placeholder="Direct Link"
+                            />
+                          </div>
+                          <div className="space-y-3">
+                            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest block text-center">YOUTUBE</label>
+                            <input 
+                              value={newArtist.youtubeLink}
+                              onChange={(e) => setNewArtist({...newArtist, youtubeLink: e.target.value})}
+                              className="w-full px-6 py-4 rounded-full bg-black/40 border border-white/10 outline-none focus:border-blue-500/50 text-[10px] font-bold transition-all text-white placeholder:text-slate-800 text-center font-mono" 
+                              placeholder="Channel Link"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-center items-center gap-8">
+                      <button 
+                         type="button"
+                         onClick={() => setIsRegisteringArtist(false)}
+                         className="text-[9px] font-black text-slate-500 uppercase tracking-widest hover:text-white transition-all underline decoration-slate-800 underline-offset-8"
+                      >
+                        CANCEL
+                      </button>
+                      <button 
+                        type="submit"
+                        disabled={!newArtist.stageName}
+                        className={`px-12 py-5 rounded-full font-black text-[10px] tracking-widest uppercase transition-all shadow-2xl ${newArtist.stageName ? 'bg-blue-600 text-white hover:scale-[1.02] shadow-blue-600/30' : 'bg-slate-900 text-slate-700 cursor-not-allowed'}`}
+                      >
+                        SAVE ARTIST PROFILE
+                      </button>
+                    </div>
+                  </form>
+               </div>
+             </div>
+          ) : (
+            <div className="space-y-10">
+               <div className="flex justify-between items-center">
+                  <div>
+                    <h2 className="text-3xl font-black tracking-tight uppercase italic">Artists Roster</h2>
+                    <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Manage your team and talent</p>
                   </div>
-               )}
+                  <button 
+                    onClick={() => setIsRegisteringArtist(true)}
+                    className="px-6 py-3 bg-blue-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-blue-600/20 flex items-center gap-2"
+                  >
+                    <PlusCircle size={14} /> ADD NEW ARTIST
+                  </button>
+               </div>
+
+               {/* Filters Section */}
+               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 bg-black/20 p-6 rounded-[32px] border border-white/5">
+                 <div className="relative">
+                   <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                   <input 
+                     type="text" 
+                     placeholder="Search Artists..." 
+                     value={searchTerm}
+                     onChange={(e) => setSearchTerm(e.target.value)}
+                     className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all"
+                   />
+                 </div>
+                 <div>
+                   <select 
+                     value={statusFilter}
+                     onChange={(e) => setStatusFilter(e.target.value)}
+                     className="w-full px-4 py-3 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all appearance-none cursor-pointer"
+                   >
+                     <option value="all">All Status</option>
+                     <option value="verified">Verified</option>
+                     <option value="pending">Pending</option>
+                   </select>
+                 </div>
+                 <div className="md:col-span-2 flex gap-4">
+                   <div className="flex-1 relative">
+                     <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">From</span>
+                     <input 
+                       type="date" 
+                       value={dateFrom}
+                       onChange={(e) => setDateFrom(e.target.value)}
+                       className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all"
+                     />
+                   </div>
+                   <div className="flex-1 relative">
+                     <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">To</span>
+                     <input 
+                       type="date" 
+                       value={dateTo}
+                       onChange={(e) => setDateTo(e.target.value)}
+                       className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/5 rounded-2xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all"
+                     />
+                   </div>
+                 </div>
+               </div>
+               
+               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {(() => {
+                    const filtered = artists.filter(a => {
+                      const matchesSearch = a.stageName.toLowerCase().includes(searchTerm.toLowerCase());
+                      const matchesStatus = statusFilter === 'all' || a.status === statusFilter;
+                      
+                      const createdAt = a.createdAt?.seconds ? new Date(a.createdAt.seconds * 1000) : new Date();
+                      const matchesFrom = !dateFrom || createdAt >= new Date(dateFrom);
+                      const matchesTo = !dateTo || createdAt <= new Date(dateTo);
+
+                      return matchesSearch && matchesStatus && matchesFrom && matchesTo;
+                    });
+                    
+                    const start = (currentPageNum - 1) * itemsPerPage;
+                    const paginated = filtered.slice(start, start + itemsPerPage);
+                    const totalPages = Math.ceil(filtered.length / itemsPerPage);
+
+                    return (
+                      <>
+                        {paginated.map(artist => (
+                           <div key={artist.id} className="p-4 rounded-[40px] bg-white/2 border border-white/5 group hover:border-blue-500/20 transition-all flex flex-col gap-5">
+                             <div className="aspect-[4/5] rounded-[32px] overflow-hidden bg-white/5 border border-white/10 transition-all group-hover:border-blue-500/40 relative">
+                               <img 
+                                 src={artist.photoUrl || 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&q=80&w=300'} 
+                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
+                                 alt={artist.stageName} 
+                               />
+                               <div className={`absolute top-4 right-4 px-2 py-0.5 rounded-md text-[7px] font-black uppercase tracking-widest border backdrop-blur-md ${
+                                 artist.status === 'verified' ? 'bg-blue-600/80 text-white border-blue-600/20' :
+                                 'bg-yellow-500/80 text-black border-yellow-500/20'
+                               }`}>
+                                 {artist.status}
+                               </div>
+                             </div>
+
+                             <div className="px-2 pb-2">
+                                <div className="flex justify-between items-start mb-2">
+                                   <h3 className="text-xl font-black uppercase tracking-tighter text-white group-hover:text-blue-500 transition-colors">{artist.stageName}</h3>
+                                   <div className="flex gap-1.5">
+                                     {artist.spotifyLink && <a href={artist.spotifyLink} target="_blank" rel="noopener noreferrer" className="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-blue-500 hover:bg-white/10 transition-colors"><Music size={12} /></a>}
+                                     {artist.youtubeLink && <a href={artist.youtubeLink} target="_blank" rel="noopener noreferrer" className="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-red-500 hover:bg-white/10 transition-colors"><Youtube size={12} /></a>}
+                                   </div>
+                                </div>
+                                <p className="text-[8px] font-bold text-slate-600 uppercase tracking-widest">ID: {artist.id.slice(0, 8)}</p>
+                             </div>
+                           </div>
+                        ))}
+
+                        {filtered.length > itemsPerPage && (
+                          <div className="col-span-full flex justify-center items-center gap-4 mt-12 py-8 border-t border-white/5">
+                            <button 
+                              disabled={currentPageNum === 1}
+                              onClick={() => setCurrentPageNum(prev => prev - 1)}
+                              className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                            >
+                              PREVIOUS
+                            </button>
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                              PAGE {currentPageNum} OF {totalPages}
+                            </span>
+                            <button 
+                              disabled={currentPageNum === totalPages}
+                              onClick={() => setCurrentPageNum(prev => prev + 1)}
+                              className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                            >
+                              NEXT PAGE
+                            </button>
+                          </div>
+                        )}
+
+                        {filtered.length === 0 && (
+                          <div className="col-span-full py-24 text-center bg-white/2 border border-dashed border-white/5 rounded-[40px]">
+                             <Users size={60} className="text-slate-800 m-auto mb-4 opacity-20" />
+                             <h3 className="text-lg font-black uppercase text-slate-500 mb-2 tracking-tight">No Artists Matched</h3>
+                             <p className="text-slate-600 text-xs font-bold uppercase tracking-widest">Adjust your search or filters.</p>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
+               </div>
             </div>
           )
         ) : (
@@ -2110,18 +2689,18 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                 >
                   <X size={18} />
                 </button>
-                <div className="w-10 h-1 bg-emerald-500 rounded-full mb-3"></div>
+                <div className="w-10 h-1 bg-blue-600 rounded-full mb-3"></div>
                 <h2 className="text-2xl font-black uppercase tracking-tighter text-white">
                   {currentStep === 'information' ? 'Release Information' : currentStep === 'track' ? 'Track Information' : currentStep === 'stores' ? 'Store Selection' : 'Distribution Agreement'}
                 </h2>
                 <div className="flex items-center gap-2 mt-2">
-                  <div className={`h-1 w-1 rounded-full ${currentStep === 'information' ? 'bg-emerald-500' : 'bg-white/20'}`}></div>
+                  <div className={`h-1 w-1 rounded-full ${currentStep === 'information' ? 'bg-blue-600' : 'bg-white/20'}`}></div>
                   <div className="h-px w-6 bg-white/10"></div>
-                  <div className={`h-1 w-1 rounded-full ${currentStep === 'track' ? 'bg-emerald-500' : 'bg-white/20'}`}></div>
+                  <div className={`h-1 w-1 rounded-full ${currentStep === 'track' ? 'bg-blue-600' : 'bg-white/20'}`}></div>
                   <div className="h-px w-6 bg-white/10"></div>
-                  <div className={`h-1 w-1 rounded-full ${currentStep === 'stores' ? 'bg-emerald-500' : 'bg-white/20'}`}></div>
+                  <div className={`h-1 w-1 rounded-full ${currentStep === 'stores' ? 'bg-blue-600' : 'bg-white/20'}`}></div>
                   <div className="h-px w-6 bg-white/10"></div>
-                  <div className={`h-1 w-1 rounded-full ${currentStep === 'agreement' ? 'bg-emerald-500' : 'bg-white/20'}`}></div>
+                  <div className={`h-1 w-1 rounded-full ${currentStep === 'agreement' ? 'bg-blue-600' : 'bg-white/20'}`}></div>
                 </div>
               </div>
 
@@ -2148,7 +2727,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                           onChange={(e) => setArtworkFile(e.target.files?.[0] || null)}
                           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                         />
-                        <div className={`h-full w-full rounded-2xl bg-black border border-dashed ${artworkFile ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-white/10'} group-hover:bg-white/5 transition-all flex flex-col items-center justify-center overflow-hidden relative`}>
+                        <div className={`h-full w-full rounded-2xl bg-black border border-dashed ${artworkFile ? 'border-blue-500/50 bg-blue-600/5' : 'border-white/10'} group-hover:bg-white/5 transition-all flex flex-col items-center justify-center overflow-hidden relative`}>
                           {artworkPreview ? (
                             <div className="w-full h-full relative">
                               <img src={artworkPreview} alt="Preview" className="w-full h-full object-cover" />
@@ -2158,7 +2737,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                             </div>
                           ) : (
                             <>
-                              <ImageIcon size={32} className="text-slate-700 group-hover:text-emerald-500 transition-colors mb-2" />
+                              <ImageIcon size={32} className="text-slate-700 group-hover:text-blue-500 transition-colors mb-2" />
                               <div className="text-center px-4">
                                 <span className="block text-[9px] font-black uppercase tracking-widest text-white mb-0.5">Click to Upload</span>
                                 <span className="block text-[8px] font-bold uppercase tracking-tighter text-slate-500">3000 x 3000 PX</span>
@@ -2279,7 +2858,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
 
                     <button 
                       type="submit"
-                      className="w-full py-4 bg-emerald-500 text-black font-black rounded-xl text-[10px] tracking-widest hover:scale-[1.02] transition-all shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2"
+                      className="w-full py-4 bg-blue-600 text-white font-black rounded-xl text-[10px] tracking-widest hover:scale-[1.02] transition-all shadow-xl shadow-blue-600/20 flex items-center justify-center gap-2"
                     >
                       NEXT STEP <ChevronRight size={14} />
                     </button>
@@ -2295,8 +2874,8 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                           onChange={(e) => setMp3File(e.target.files?.[0] || null)}
                           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                         />
-                        <div className={`h-full rounded-2xl bg-black border border-dashed ${mp3File ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-white/10'} group-hover:bg-white/5 transition-all flex flex-col items-center justify-center gap-2 p-3 text-center`}>
-                          <FileAudio size={20} className={mp3File ? 'text-emerald-500' : 'text-slate-700'} />
+                        <div className={`h-full rounded-2xl bg-black border border-dashed ${mp3File ? 'border-blue-500/50 bg-blue-600/5' : 'border-white/10'} group-hover:bg-white/5 transition-all flex flex-col items-center justify-center gap-2 p-3 text-center`}>
+                          <FileAudio size={20} className={mp3File ? 'text-blue-500' : 'text-slate-700'} />
                           <span className="text-[9px] font-bold uppercase tracking-widest text-slate-500 truncate w-full px-4">
                             {mp3File ? mp3File.name : 'Click to Upload MP3'}
                           </span>
@@ -2461,7 +3040,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                       </button>
                       <button 
                         type="submit"
-                        className="flex-1 py-4 bg-emerald-500 text-black font-black rounded-xl text-[10px] tracking-widest hover:scale-[1.02] transition-all shadow-xl shadow-emerald-500/20"
+                        className="flex-1 py-4 bg-blue-600 text-white font-black rounded-xl text-[10px] tracking-widest hover:scale-[1.02] transition-all shadow-xl shadow-blue-600/20"
                       >
                         NEXT STEP <ChevronRight size={14} className="inline ml-1" />
                       </button>
@@ -2486,7 +3065,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                               setNewRelease({...newRelease, stores: allStoresList});
                             }
                           }}
-                          className="text-[9px] font-black text-emerald-500 uppercase tracking-widest"
+                          className="text-[9px] font-black text-blue-500 uppercase tracking-widest"
                          >
                            {newRelease.stores.length >= 16 ? 'Deselect All' : 'Select All'}
                          </button>
@@ -2579,7 +3158,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                       </button>
                       <button 
                         type="submit"
-                        className="flex-1 py-4 bg-emerald-500 text-black font-black rounded-xl text-[10px] tracking-widest hover:scale-[1.02] transition-all shadow-xl shadow-emerald-500/20"
+                        className="flex-1 py-4 bg-blue-600 text-white font-black rounded-xl text-[10px] tracking-widest hover:scale-[1.02] transition-all shadow-xl shadow-blue-600/20"
                       >
                         NEXT STEP <ChevronRight size={14} className="inline ml-1" />
                       </button>
@@ -2590,11 +3169,11 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                     <div className="space-y-4">
                       <div className="bg-black/40 border border-white/5 rounded-2xl p-4 max-h-[180px] overflow-y-auto custom-scrollbar">
                         <p className="text-[10px] font-medium text-slate-400 leading-relaxed uppercase tracking-wide">
-                          By clicking "SUBMIT" and providing your electronic signature, you (the "Artist/Label") represent and warrant that you own or control all rights in and to the recordings and copyrights being submitted. You grant <span className="text-emerald-500 font-black">SWARA X RECORDS</span> the non-exclusive right to distribute your music to digital stores and streaming platforms.
+                          By clicking "SUBMIT" and providing your electronic signature, you (the "Artist/Label") represent and warrant that you own or control all rights in and to the recordings and copyrights being submitted. You grant <span className="text-blue-500 font-black">SWARA X RECORDS</span> the non-exclusive right to distribute your music to digital stores and streaming platforms.
                           <br /><br />
                           1. You confirm that the content does not infringe upon any third-party intellectual property.
                           <br />
-                          2. You agree to a 80/20 revenue share model unless otherwise specified in your plan.
+                          2. You agree to a 90/10 revenue share model unless otherwise specified in your plan.
                           <br />
                           3. You certify that all technical requirements (artwork size, audio quality) are met.
                           <br />
@@ -2603,7 +3182,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                       </div>
 
                       <div className="flex items-start gap-3 px-2">
-                        <input type="checkbox" required className="mt-1 accent-emerald-500" id="agree-terms" />
+                        <input type="checkbox" required className="mt-1 accent-blue-600" id="agree-terms" />
                         <label htmlFor="agree-terms" className="text-[9px] text-slate-500 font-bold uppercase tracking-widest leading-tight cursor-pointer">
                           I agree to the terms and conditions and confirm that I own 100% rights to this content.
                         </label>
@@ -2613,7 +3192,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                         <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-4">Full Artist Name / Signature</label>
                         <input 
                           required 
-                          className="w-full px-5 py-3 rounded-xl bg-black border border-white/10 outline-none focus:border-emerald-500 text-xs font-bold transition-all mb-2" 
+                          className="w-full px-5 py-3 rounded-xl bg-black border border-white/10 outline-none focus:border-blue-500 text-xs font-bold transition-all mb-2" 
                           placeholder="Type your full legal name"
                           onChange={(e) => setNewRelease({...newRelease, signatureText: e.target.value})}
                         />
@@ -2635,7 +3214,7 @@ function UserDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                       <button 
                         type="submit"
                         disabled={!newRelease.signature}
-                        className={`flex-1 py-4 font-black rounded-xl text-[10px] tracking-widest transition-all shadow-xl ${newRelease.signature ? 'bg-emerald-500 text-black hover:scale-[1.02] shadow-emerald-500/20' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}`}
+                        className={`flex-1 py-4 font-black rounded-xl text-[10px] tracking-widest transition-all shadow-xl ${newRelease.signature ? 'bg-blue-600 text-white hover:scale-[1.02] shadow-blue-600/20' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}`}
                       >
                         {uploadProgress > 0 ? `UPLOADING ${uploadProgress}%` : 'SUBMIT FOR REVIEW'}
                       </button>
@@ -2661,9 +3240,16 @@ function AdminDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
 }) {
   const [allReleases, setAllReleases] = useState<Release[]>([]);
   const [allUsers, setAllUsers] = useState<UserData[]>([]);
+  const [allArtists, setAllArtists] = useState<Artist[]>([]);
+  const [allLabels, setAllLabels] = useState<Label[]>([]);
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 8;
 
   const navItems = [
     { id: 'dashboard', label: 'DASHBOARD' },
@@ -2758,9 +3344,21 @@ function AdminDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
       setAllUsers(snapshot.docs.map(doc => ({ ...doc.data() } as UserData)));
     });
 
+    const qArtists = query(collection(db, 'artists'), orderBy('createdAt', 'desc'));
+    const unsubscribeArtists = onSnapshot(qArtists, (snapshot) => {
+      setAllArtists(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Artist)));
+    });
+
+    const qLabels = query(collection(db, 'labels'), orderBy('createdAt', 'desc'));
+    const unsubscribeLabels = onSnapshot(qLabels, (snapshot) => {
+      setAllLabels(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Label)));
+    });
+
     return () => {
       unsubscribeReleases();
       unsubscribeUsers();
+      unsubscribeArtists();
+      unsubscribeLabels();
     };
   }, []);
 
@@ -2811,17 +3409,41 @@ function AdminDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
     }
   };
 
+  const handleUpdateArtistStatus = async (artistId: string, status: 'verified' | 'pending') => {
+    if (isDemoMode) {
+      setAllArtists(prev => prev.map(a => a.id === artistId ? { ...a, status } : a));
+      return;
+    }
+    try {
+      await updateDoc(doc(db, 'artists', artistId), { status });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.UPDATE, `artists/${artistId}`);
+    }
+  };
+
+  const handleUpdateLabelStatus = async (labelId: string, status: 'approved' | 'rejected' | 'pending') => {
+    if (isDemoMode) {
+      setAllLabels(prev => prev.map(l => l.id === labelId ? { ...l, status } : l));
+      return;
+    }
+    try {
+      await updateDoc(doc(db, 'labels', labelId), { status });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.UPDATE, `labels/${labelId}`);
+    }
+  };
+
   const filteredReleases = allReleases.filter(r => 
     r.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
     r.artist.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
-    <div className="min-h-screen bg-[#05010a] text-white font-sans selection:bg-emerald-500/30 selection:text-white pb-20">
+    <div className="min-h-screen pks-gradient text-white font-sans selection:bg-blue-500/30 selection:text-white pb-20">
       {/* Top Header */}
-      <header className="h-16 border-b border-white/5 flex items-center justify-between px-4 md:px-8 bg-[#05010a] sticky top-0 z-[100] backdrop-blur-md">
+      <header className="h-16 border-b border-white/5 flex items-center justify-between px-4 md:px-8 bg-black/60 sticky top-0 z-[100] backdrop-blur-md">
         <div className="flex items-center gap-2">
-          <span className="text-lg font-black tracking-tighter text-white uppercase italic">SWARA X RECORDS</span>
+          <span className="text-lg font-black tracking-tighter text-white uppercase italic">ADMIN <span className="text-blue-500">CENTER</span></span>
         </div>
 
         <nav className="hidden lg:flex items-center gap-6">
@@ -2833,12 +3455,12 @@ function AdminDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                 setIsMenuOpen(false);
               }}
               className={`text-[9px] font-black tracking-[0.2em] transition-all px-1 py-5 relative ${
-                activeTab === item.id ? 'text-emerald-500' : 'text-slate-400 hover:text-white'
+                activeTab === item.id ? 'text-blue-500' : 'text-slate-400 hover:text-white'
               }`}
             >
               {item.label}
               {activeTab === item.id && (
-                <div className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-emerald-500 rounded-full" />
+                <div className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-blue-500 rounded-full" />
               )}
             </button>
           ))}
@@ -2847,10 +3469,10 @@ function AdminDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
         <div className="flex items-center gap-3 md:gap-4">
           <div className="hidden md:flex flex-col items-end mr-2">
             <span className="text-[10px] font-black text-white leading-none">{userData?.displayName || 'Admin'}</span>
-            <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest mt-1">Admin</span>
+            <span className="text-[8px] font-bold text-blue-500 uppercase tracking-widest mt-1">Super Admin</span>
           </div>
           <button onClick={handleLogout} className="relative group">
-            <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-black text-[10px] text-black border-2 border-white/10 group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center font-black text-[10px] text-white border-2 border-white/10 group-hover:scale-105 transition-transform">
               {userData?.displayName?.charAt(0) || 'A'}
             </div>
           </button>
@@ -2898,13 +3520,13 @@ function AdminDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
         )}
       </AnimatePresence>
 
-      <main className="max-w-[1400px] mx-auto p-4 md:p-8 lg:p-12 space-y-8 md:space-y-12 pb-24">
+      <main className="max-w-[1600px] mx-auto p-4 md:p-8 lg:p-12 space-y-8 md:space-y-12 pb-24">
         {/* Command Center Hero */}
         {activeTab === 'dashboard' && (
           <section className="relative p-8 md:p-12 overflow-hidden rounded-[30px] md:rounded-[40px] bg-gradient-to-br from-[#111] to-[#05010a] border border-white/5 shadow-2xl grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
             <div className="relative z-10 space-y-6 md:space-y-8">
               <div>
-                <h1 className="text-3xl md:text-5xl font-black mb-4 tracking-tighter uppercase italic text-white leading-tight">Command <span className="text-emerald-500">Center</span></h1>
+                <h1 className="text-3xl md:text-5xl font-black mb-4 tracking-tighter uppercase italic text-white leading-tight">Command <span className="text-blue-500">Center</span></h1>
                 <p className="text-slate-400 text-xs md:text-sm lg:text-base max-w-xl leading-relaxed">Welcome back, Admin. Your platform ecosystem is performing at optimal capacity. Review the latest submissions and system intelligence below.</p>
               </div>
 
@@ -2920,22 +3542,22 @@ function AdminDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
             </div>
             
             {/* Global Notice Board */}
-            <div className="relative z-10 bg-white/5 border border-white/10 rounded-[24px] md:rounded-[32px] p-6 md:p-8 space-y-4 md:space-y-6">
-              <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-emerald-500" />
-                <h3 className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] text-slate-300">Global Notice Board</h3>
+              <div className="relative z-10 bg-white/5 border border-white/10 rounded-[24px] md:rounded-[32px] p-6 md:p-8 space-y-4 md:space-y-6">
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-blue-500" />
+                  <h3 className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] text-slate-300">Global Notice Board</h3>
+                </div>
+                <textarea 
+                  placeholder="Broadcast a system-wide announcement..."
+                  className="w-full h-24 md:h-32 bg-black/40 border border-white/10 rounded-xl md:rounded-2xl p-4 text-[11px] md:text-xs text-slate-300 placeholder:text-slate-600 focus:outline-none focus:border-blue-500/50 transition-all resize-none"
+                />
+                <button className="w-full py-3 md:py-4 bg-blue-600 text-white rounded-full font-black text-[10px] tracking-widest uppercase hover:bg-blue-500 transition-all shadow-xl shadow-blue-600/20">
+                  Push Broadcast
+                </button>
               </div>
-              <textarea 
-                placeholder="Broadcast a system-wide announcement..."
-                className="w-full h-24 md:h-32 bg-black/40 border border-white/10 rounded-xl md:rounded-2xl p-4 text-[11px] md:text-xs text-slate-300 placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/50 transition-all resize-none"
-              />
-              <button className="w-full py-3 md:py-4 bg-emerald-600 text-black rounded-full font-black text-[10px] tracking-widest uppercase hover:bg-emerald-500 transition-all shadow-xl shadow-emerald-600/20">
-                Push Broadcast
-              </button>
-            </div>
 
             {/* Decorative Circle */}
-            <div className="absolute -top-24 -left-24 w-96 h-96 bg-emerald-500/5 rounded-full blur-[100px]" />
+            <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/5 rounded-full blur-[100px]" />
           </section>
         )}
 
@@ -2950,35 +3572,35 @@ function AdminDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                 <p className="text-slate-500 text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] md:tracking-[0.3em] mt-1 md:mt-2">STATUS DISTRIBUTION ACROSS MODULES</p>
               </div>
 
-              <div className="flex bg-[#05010a] p-1 rounded-2xl border border-white/5 overflow-x-auto max-w-full no-scrollbar">
-                {['RELEASES', 'LABELS', 'ARTISTS', 'USERS', 'ADS'].map((tab) => (
-                  <button
-                    key={tab}
-                    className={`px-4 md:px-6 py-2 rounded-xl text-[8px] md:text-[10px] font-black tracking-widest transition-all whitespace-nowrap ${
-                      tab === 'RELEASES' ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                ))}
-              </div>
+                <div className="flex bg-black/40 p-1 rounded-2xl border border-white/5 overflow-x-auto max-w-full no-scrollbar">
+                  {['RELEASES', 'LABELS', 'ARTISTS', 'USERS', 'ADS'].map((tab) => (
+                    <button
+                      key={tab}
+                      className={`px-4 md:px-6 py-2 rounded-xl text-[8px] md:text-[10px] font-black tracking-widest transition-all whitespace-nowrap ${
+                        tab === 'RELEASES' ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* Left Column: Donut Chart */}
-              <div className="lg:col-span-5 bg-white/5 border border-white/5 rounded-[30px] md:rounded-[40px] p-6 md:p-10 flex flex-col items-center">
+              <div className="lg:col-span-5 bg-white/5 border border-white/5 rounded-[30px] md:rounded-[40px] p-6 md:p-10 flex flex-col items-center aspect-square md:aspect-auto lg:aspect-square">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-8 md:mb-10 w-full text-center">RELEASE DISTRIBUTION</h3>
                 
-                <div className="w-full h-[250px] md:h-[300px] relative">
+                <div className="w-full flex-1 relative min-h-[250px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
                         data={[
                           { name: 'Pending', value: allReleases.filter(r => r.status === 'pending').length, color: '#f59e0b' },
-                          { name: 'Approved', value: allReleases.filter(r => r.status === 'approved').length, color: '#10b981' },
+                          { name: 'Approved', value: allReleases.filter(r => r.status === 'approved').length, color: '#2563eb' },
                           { name: 'Rejected', value: allReleases.filter(r => r.status === 'rejected').length, color: '#ef4444' },
-                          { name: 'Taken Down', value: 12, color: '#854d0e' }, 
-                          { name: 'In Processing', value: 9, color: '#ca8a04' },
+                          { name: 'Taken Down', value: 12, color: '#1e3a8a' }, 
+                          { name: 'In Processing', value: 9, color: '#3b82f6' },
                         ]}
                         innerRadius={60}
                         outerRadius={90}
@@ -2986,7 +3608,7 @@ function AdminDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
                         dataKey="value"
                       >
                         {[
-                          { color: '#f59e0b' }, { color: '#10b981' }, { color: '#ef4444' }, { color: '#854d0e' }, { color: '#ca8a04' }
+                          { color: '#f59e0b' }, { color: '#2563eb' }, { color: '#ef4444' }, { color: '#1e3a8a' }, { color: '#3b82f6' }
                         ].map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={entry.color} />
                         ))}
@@ -3002,113 +3624,593 @@ function AdminDashboard({ setPage, user, userData, handleLogout, isDemoMode }: {
 
                 <div className="mt-8 md:mt-10 grid grid-cols-2 gap-x-6 md:gap-x-12 gap-y-4 md:gap-y-6 w-full">
                   <LegendItem label="PENDING" count={allReleases.filter(r => r.status === 'pending').length} color="bg-yellow-500" />
-                  <LegendItem label="IN PROCESSING" count={9} color="bg-yellow-400" />
-                  <LegendItem label="APPROVED" count={allReleases.filter(r => r.status === 'approved').length} color="bg-emerald-500" />
+                  <LegendItem label="IN PROCESSING" count={9} color="bg-blue-400" />
+                  <LegendItem label="APPROVED" count={allReleases.filter(r => r.status === 'approved').length} color="bg-blue-600" />
                   <LegendItem label="REJECTED" count={allReleases.filter(r => r.status === 'rejected').length} color="bg-red-500" />
-                  <LegendItem label="TAKEN DOWN" count={12} color="bg-yellow-800" />
+                  <LegendItem label="TAKEN DOWN" count={12} color="bg-blue-900" />
                 </div>
               </div>
 
               {/* Right Column: Stat Cards */}
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                 <IntelCard label="PENDING" value={allReleases.filter(r => r.status === 'pending').length} color="text-yellow-500" />
-                <IntelCard label="IN PROCESSING" value={9} color="text-yellow-400" />
-                <IntelCard label="APPROVED" value={allReleases.filter(r => r.status === 'approved').length} color="text-emerald-500" />
+                <IntelCard label="IN PROCESSING" value={9} color="text-blue-400" />
+                <IntelCard label="APPROVED" value={allReleases.filter(r => r.status === 'approved').length} color="text-blue-500" />
                 <IntelCard label="REJECTED" value={allReleases.filter(r => r.status === 'rejected').length} color="text-red-500" />
                 <div className="sm:col-span-1">
-                  <IntelCard label="TAKEN DOWN" value={12} color="text-yellow-800" />
+                  <IntelCard label="TAKEN DOWN" value={12} color="text-blue-900" />
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* Dynamic Content Sections */}
         {activeTab === 'releases' ? (
           <div className="space-y-6">
             <div className="flex justify-between items-end">
               <div>
-                <h2 className="text-2xl font-black tracking-tight uppercase">Release Review</h2>
+                <h2 className="text-2xl lg:text-3xl font-black tracking-tight uppercase italic">Release Review</h2>
                 <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Manage music distribution</p>
               </div>
-              <div className="relative w-64 md:w-80">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+              <div className="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em]">TOTAL: {allReleases.length}</div>
+            </div>
+
+            {/* Filters Section */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-black/20 p-6 rounded-[32px] border border-white/5">
+              <div className="relative">
+                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input 
+                  type="text" 
+                  placeholder="Search..." 
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search releases..." 
-                  className="w-full pl-12 pr-6 py-3 rounded-xl bg-white/5 border border-white/5 outline-none focus:border-emerald-500 text-xs font-bold transition-all"
+                  onChange={(e) => {setSearchQuery(e.target.value); setCurrentPage(1);}}
+                  className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
                 />
               </div>
-            </div>
-            <div className="grid gap-4">
-              {filteredReleases.map(release => (
-                <div key={release.id} className="p-6 rounded-[28px] bg-white/5 border border-white/5 flex flex-col md:flex-row items-center gap-6">
-                  <div className="w-20 h-20 bg-black rounded-2xl border border-white/10 overflow-hidden shrink-0">
-                    {release.artworkUrl ? <img src={release.artworkUrl} className="w-full h-full object-cover" /> : <Music size={40} className="m-auto mt-5 text-slate-800" />}
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-1">
-                      <h3 className="text-xl font-black uppercase tracking-tighter leading-none">{release.title}</h3>
-                      <span className={`text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-[0.2em] border ${
-                        release.status === 'approved' ? 'text-green-500 border-green-500/20' :
-                        release.status === 'pending' ? 'text-yellow-500 border-yellow-500/20' :
-                        'text-red-500 border-red-500/20'
-                      }`}>
-                        {release.status}
-                      </span>
-                    </div>
-                    <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest">Artist ID: {release.userId.slice(0, 12)}...</p>
-                  </div>
-                  <div className="flex gap-2">
-                    {release.status === 'pending' ? (
-                      <>
-                        <button onClick={() => handleUpdateStatus(release.id, 'approved')} className="px-6 py-3 bg-green-500 text-black font-black uppercase text-[10px] rounded-xl tracking-widest shadow-lg shadow-green-500/10">Approve</button>
-                        <button onClick={() => handleUpdateStatus(release.id, 'rejected')} className="px-6 py-3 bg-red-500/20 text-red-500 font-black uppercase text-[10px] rounded-xl tracking-widest border border-red-500/20">Reject</button>
-                      </>
-                    ) : (
-                      <button onClick={() => handleUpdateStatus(release.id, 'pending')} className="px-6 py-3 bg-white/5 text-slate-500 font-black uppercase text-[10px] rounded-xl hover:text-white transition-all">Reset</button>
-                    )}
-                  </div>
+              <div>
+                <select 
+                  value={statusFilter}
+                  onChange={(e) => {setStatusFilter(e.target.value); setCurrentPage(1);}}
+                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all appearance-none cursor-pointer text-white"
+                >
+                  <option value="all" className="bg-black text-white">All Status</option>
+                  <option value="approved" className="bg-black text-white">Approved</option>
+                  <option value="pending" className="bg-black text-white">Pending</option>
+                  <option value="rejected" className="bg-black text-white">Rejected</option>
+                </select>
+              </div>
+              <div className="md:col-span-2 flex gap-4">
+                <div className="flex-1 relative">
+                  <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">From</span>
+                  <input 
+                    type="date" 
+                    value={dateFrom}
+                    onChange={(e) => {setDateFrom(e.target.value); setCurrentPage(1);}}
+                    className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                  />
                 </div>
-              ))}
+                <div className="flex-1 relative">
+                  <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">To</span>
+                  <input 
+                    type="date" 
+                    value={dateTo}
+                    onChange={(e) => {setDateTo(e.target.value); setCurrentPage(1);}}
+                    className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid gap-4">
+              {(() => {
+                const filtered = allReleases.filter(r => {
+                  const matchesSearch = r.title.toLowerCase().includes(searchQuery.toLowerCase()) || r.artist.toLowerCase().includes(searchQuery.toLowerCase());
+                  const matchesStatus = statusFilter === 'all' || r.status === statusFilter;
+                  const createdAt = r.createdAt?.seconds ? new Date(r.createdAt.seconds * 1000) : new Date();
+                  const matchesFrom = !dateFrom || createdAt >= new Date(dateFrom);
+                  const matchesTo = !dateTo || createdAt <= new Date(dateTo);
+                  return matchesSearch && matchesStatus && matchesFrom && matchesTo;
+                });
+                
+                const start = (currentPage - 1) * itemsPerPage;
+                const paginated = filtered.slice(start, start + itemsPerPage);
+                const totalPages = Math.ceil(filtered.length / itemsPerPage);
+
+                return (
+                  <>
+                    {paginated.map(release => (
+                      <div key={release.id} className="p-6 rounded-[28px] bg-white/5 border border-white/5 flex flex-col md:flex-row items-center gap-6 group hover:border-blue-500/20 transition-all">
+                        <div className="w-20 h-20 bg-black rounded-2xl border border-white/10 overflow-hidden shrink-0">
+                          {release.artworkUrl ? <img src={release.artworkUrl} className="w-full h-full object-cover" /> : <Music size={40} className="m-auto mt-5 text-slate-800" />}
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center gap-3 mb-1">
+                            <h3 className="text-xl font-black uppercase tracking-tighter leading-none">{release.title}</h3>
+                            <span className={`text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-[0.2em] border ${
+                              release.status === 'approved' ? 'text-green-500 border-green-500/20' :
+                              release.status === 'pending' ? 'text-yellow-500 border-yellow-500/20' :
+                              'text-red-500 border-red-500/20'
+                            }`}>
+                              {release.status}
+                            </span>
+                          </div>
+                          <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest">{release.artist} • {release.labelName}</p>
+                        </div>
+                        <div className="flex gap-2">
+                          <button onClick={() => handleUpdateStatus(release.id, 'approved')} className="px-6 py-3 bg-blue-600 text-white font-black uppercase text-[10px] rounded-xl tracking-widest shadow-lg shadow-blue-600/10 hover:scale-105 transition-all">Approve</button>
+                          <button onClick={() => handleUpdateStatus(release.id, 'rejected')} className="px-6 py-3 bg-red-500/20 text-red-500 font-black uppercase text-[10px] rounded-xl tracking-widest border border-red-500/20 hover:bg-red-500 hover:text-white transition-all">Reject</button>
+                        </div>
+                      </div>
+                    ))}
+
+                    {filtered.length > itemsPerPage && (
+                      <div className="flex justify-center items-center gap-4 py-8 border-t border-white/5">
+                        <button 
+                          disabled={currentPage === 1}
+                          onClick={() => setCurrentPage(prev => prev - 1)}
+                          className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                        >
+                          PREVIOUS
+                        </button>
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                          PAGE {currentPage} OF {totalPages}
+                        </span>
+                        <button 
+                          disabled={currentPage === totalPages}
+                          onClick={() => setCurrentPage(prev => prev + 1)}
+                          className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                        >
+                          NEXT PAGE
+                        </button>
+                      </div>
+                    )}
+
+                    {filtered.length === 0 && (
+                      <div className="py-24 text-center">
+                        <Disc size={80} className="text-slate-800 m-auto mb-6 opacity-20" />
+                        <h3 className="text-lg font-black uppercase text-slate-400 mb-2">No Releases Matched</h3>
+                        <p className="text-slate-600 text-xs font-bold uppercase tracking-widest">Adjust your filters or searchQuery.</p>
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
             </div>
           </div>
         ) : activeTab === 'artists' ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {allUsers.map(u => (
-              <div key={u.uid} className="p-8 rounded-[32px] bg-white/5 border border-white/5 flex flex-col">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-16 h-16 bg-white/5 rounded-2xl border border-white/10 overflow-hidden shrink-0">
-                    {u.headshotUrl ? (
-                      <img src={u.headshotUrl} className="w-full h-full object-cover" alt={u.displayName} />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-emerald-500 text-black font-black text-2xl">
-                        {u.displayName?.charAt(0)}
-                      </div>
-                    )}
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-black uppercase tracking-tighter leading-tight">{u.displayName}</h3>
-                    <p className="text-slate-500 text-[9px] font-bold uppercase tracking-widest">{u.role}</p>
-                  </div>
+          <div className="space-y-6">
+            <div className="flex justify-between items-end">
+               <div>
+                 <h2 className="text-2xl lg:text-3xl font-black tracking-tight uppercase italic">Manage Artists</h2>
+                 <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Review artist profiles</p>
+               </div>
+               <div className="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em]">TOTAL: {allArtists.length}</div>
+            </div>
+
+            {/* Filters Section */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-black/20 p-6 rounded-[32px] border border-white/5">
+              <div className="relative">
+                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                <input 
+                  type="text" 
+                  placeholder="Search..." 
+                  value={searchQuery}
+                  onChange={(e) => {setSearchQuery(e.target.value); setCurrentPage(1);}}
+                  className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                />
+              </div>
+              <div>
+                <select 
+                  value={statusFilter}
+                  onChange={(e) => {setStatusFilter(e.target.value); setCurrentPage(1);}}
+                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all appearance-none cursor-pointer text-white"
+                >
+                  <option value="all" className="bg-black text-white">All Status</option>
+                  <option value="verified" className="bg-black text-white">Verified</option>
+                  <option value="pending" className="bg-black text-white">Pending</option>
+                </select>
+              </div>
+              <div className="md:col-span-2 flex gap-4">
+                <div className="flex-1 relative">
+                  <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">From</span>
+                  <input 
+                    type="date" 
+                    value={dateFrom}
+                    onChange={(e) => {setDateFrom(e.target.value); setCurrentPage(1);}}
+                    className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                  />
                 </div>
-                <div className="space-y-4 mb-8">
-                  <div className="flex justify-between items-center text-[9px] uppercase font-bold tracking-widest text-slate-500">
-                    <span>KYC STATUS</span>
-                    <span className={u.kycStatus === 'verified' ? 'text-green-500' : 'text-yellow-500'}>{u.kycStatus}</span>
-                  </div>
-                  <div className="flex justify-between items-center text-[9px] uppercase font-bold tracking-widest text-slate-500">
-                    <span>RELEASES</span>
-                    <span className="text-white">{allReleases.filter(r => r.userId === u.uid).length}</span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-2 mt-auto">
-                   <button onClick={() => handleUpdateUserKYC(u.uid, 'verified')} className="py-3 bg-emerald-500 text-black font-black uppercase text-[9px] rounded-xl tracking-widest">VERIFY</button>
-                   <button onClick={() => handleUpdateUserKYC(u.uid, 'rejected')} className="py-3 bg-white/5 text-slate-500 font-black uppercase text-[9px] rounded-xl tracking-widest">REJECT</button>
+                <div className="flex-1 relative">
+                  <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">To</span>
+                  <input 
+                    type="date" 
+                    value={dateTo}
+                    onChange={(e) => {setDateTo(e.target.value); setCurrentPage(1);}}
+                    className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                  />
                 </div>
               </div>
-            ))}
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {(() => {
+                const filtered = allArtists.filter(a => {
+                  const matchesSearch = a.stageName.toLowerCase().includes(searchQuery.toLowerCase());
+                  const matchesStatus = statusFilter === 'all' || a.status === statusFilter;
+                  const createdAt = a.createdAt?.seconds ? new Date(a.createdAt.seconds * 1000) : new Date();
+                  const matchesFrom = !dateFrom || createdAt >= new Date(dateFrom);
+                  const matchesTo = !dateTo || createdAt <= new Date(dateTo);
+                  return matchesSearch && matchesStatus && matchesFrom && matchesTo;
+                });
+                
+                const start = (currentPage - 1) * itemsPerPage;
+                const paginated = filtered.slice(start, start + itemsPerPage);
+                const totalPages = Math.ceil(filtered.length / itemsPerPage);
+
+                return (
+                  <>
+                    {paginated.map(u => (
+                      <div key={u.id} className="p-8 rounded-[32px] bg-white/5 border border-white/5 flex flex-col group hover:border-blue-500/20 transition-all">
+                        <div className="flex items-center gap-4 mb-8">
+                          <div className="w-16 h-16 bg-white/5 rounded-2xl border border-white/10 overflow-hidden shrink-0">
+                            {u.photoUrl ? (
+                              <img src={u.photoUrl} className="w-full h-full object-cover" alt={u.stageName} />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center bg-blue-600 text-white font-black text-2xl">
+                                {u.stageName?.charAt(0)}
+                              </div>
+                            )}
+                          </div>
+                          <div>
+                            <h3 className="text-lg font-black uppercase tracking-tighter leading-tight">{u.stageName}</h3>
+                            <div className={`text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-[0.2em] border w-fit mt-1 ${
+                              u.status === 'verified' ? 'text-green-500 border-green-500/20 bg-green-500/5' :
+                              'text-yellow-500 border-yellow-500/20 bg-yellow-500/5'
+                            }`}>
+                              {u.status}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="space-y-4 mb-8">
+                          <div className="flex justify-between items-center text-[9px] uppercase font-bold tracking-widest text-slate-500">
+                             <span>Spotify</span>
+                             <span className="text-white truncate max-w-[150px]">{u.spotifyLink || 'N/A'}</span>
+                          </div>
+                          <div className="flex justify-between items-center text-[9px] uppercase font-bold tracking-widest text-slate-500">
+                             <span>Created</span>
+                             <span className="text-white">{new Date(u.createdAt?.seconds * 1000).toLocaleDateString()}</span>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 mt-auto">
+                           <button onClick={() => handleUpdateArtistStatus(u.id, 'verified')} className="py-3 bg-blue-600 text-white font-black uppercase text-[9px] rounded-xl tracking-widest hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/10">VERIFY</button>
+                           <button onClick={() => handleUpdateArtistStatus(u.id, 'pending')} className="py-3 bg-white/5 text-slate-500 font-black uppercase text-[9px] rounded-xl tracking-widest hover:text-white transition-all">REJECT</button>
+                        </div>
+                      </div>
+                    ))}
+
+                    {filtered.length > itemsPerPage && (
+                      <div className="col-span-full flex justify-center items-center gap-4 py-8 border-t border-white/5">
+                        <button 
+                          disabled={currentPage === 1}
+                          onClick={() => setCurrentPage(prev => prev - 1)}
+                          className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                        >
+                          PREVIOUS
+                        </button>
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                          PAGE {currentPage} OF {totalPages}
+                        </span>
+                        <button 
+                          disabled={currentPage === totalPages}
+                          onClick={() => setCurrentPage(prev => prev + 1)}
+                          className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                        >
+                          NEXT PAGE
+                        </button>
+                      </div>
+                    )}
+
+                    {filtered.length === 0 && (
+                      <div className="col-span-full py-24 text-center">
+                        <Users size={60} className="text-slate-800 m-auto mb-4 opacity-20" />
+                        <h3 className="text-lg font-black uppercase text-slate-500 mb-2">No Artists Matched</h3>
+                        <p className="text-slate-600 text-xs font-bold uppercase tracking-widest">Adjust your filters.</p>
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
+            </div>
+          </div>
+        ) : activeTab === 'labels' ? (
+          <div className="space-y-6">
+            <div className="flex justify-between items-end">
+               <div>
+                 <h2 className="text-2xl lg:text-3xl font-black tracking-tight uppercase italic">Manage Labels</h2>
+                 <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Review label registrations</p>
+               </div>
+               <div className="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em]">TOTAL: {allLabels.length}</div>
+            </div>
+
+            {/* Filters Section */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-black/20 p-6 rounded-[32px] border border-white/5">
+              <div className="relative">
+                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                <input 
+                  type="text" 
+                  placeholder="Search Labels..." 
+                  value={searchQuery}
+                  onChange={(e) => {setSearchQuery(e.target.value); setCurrentPage(1);}}
+                  className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                />
+              </div>
+              <div>
+                <select 
+                  value={statusFilter}
+                  onChange={(e) => {setStatusFilter(e.target.value); setCurrentPage(1);}}
+                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all appearance-none cursor-pointer text-white"
+                >
+                  <option value="all" className="bg-black text-white">All Status</option>
+                  <option value="approved" className="bg-black text-white">Verified</option>
+                  <option value="pending" className="bg-black text-white">Pending</option>
+                  <option value="rejected" className="bg-black text-white">Rejected</option>
+                </select>
+              </div>
+              <div className="md:col-span-2 flex gap-4">
+                <div className="flex-1 relative">
+                  <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">From</span>
+                  <input 
+                    type="date" 
+                    value={dateFrom}
+                    onChange={(e) => {setDateFrom(e.target.value); setCurrentPage(1);}}
+                    className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                  />
+                </div>
+                <div className="flex-1 relative">
+                  <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">To</span>
+                  <input 
+                    type="date" 
+                    value={dateTo}
+                    onChange={(e) => {setDateTo(e.target.value); setCurrentPage(1);}}
+                    className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {(() => {
+                const filtered = allLabels.filter(l => {
+                  const matchesSearch = l.labelName.toLowerCase().includes(searchQuery.toLowerCase());
+                  const matchesStatus = statusFilter === 'all' || l.status === statusFilter;
+                  const createdAt = l.createdAt?.seconds ? new Date(l.createdAt.seconds * 1000) : new Date();
+                  const matchesFrom = !dateFrom || createdAt >= new Date(dateFrom);
+                  const matchesTo = !dateTo || createdAt <= new Date(dateTo);
+                  return matchesSearch && matchesStatus && matchesFrom && matchesTo;
+                });
+                
+                const start = (currentPage - 1) * itemsPerPage;
+                const paginated = filtered.slice(start, start + itemsPerPage);
+                const totalPages = Math.ceil(filtered.length / itemsPerPage);
+
+                return (
+                  <>
+                    {paginated.map(l => (
+                      <div key={l.id} className="p-8 rounded-[32px] bg-white/5 border border-white/5 flex flex-col group hover:border-blue-500/20 transition-all">
+                        <div className="flex items-center gap-4 mb-8">
+                          <div className="w-16 h-16 bg-white/5 rounded-2xl border border-white/10 overflow-hidden shrink-0">
+                            {l.logoUrl ? (
+                              <img src={l.logoUrl} className="w-full h-full object-cover" alt={l.labelName} />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center bg-blue-600 text-white font-black text-2xl">
+                                {l.labelName?.charAt(0)}
+                              </div>
+                            )}
+                          </div>
+                          <div>
+                            <h3 className="text-lg font-black uppercase tracking-tighter leading-tight">{l.labelName}</h3>
+                            <div className={`text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-[0.2em] border w-fit mt-1 ${
+                              l.status === 'approved' ? 'text-green-500 border-green-500/20 bg-green-500/5' :
+                              l.status === 'pending' ? 'text-yellow-500 border-yellow-500/20 bg-yellow-500/5' :
+                              'text-red-500 border-red-500/20 bg-red-500/5'
+                            }`}>
+                              {l.status}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="space-y-4 mb-8">
+                          <div className="flex justify-between items-center text-[9px] uppercase font-bold tracking-widest text-slate-500">
+                             <span>Youtube</span>
+                             <span className="text-white truncate max-w-[150px]">{l.youtubeUrl || 'N/A'}</span>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 mt-auto">
+                           <button onClick={() => handleUpdateLabelStatus(l.id, 'approved')} className="py-3 bg-blue-600 text-white font-black uppercase text-[9px] rounded-xl tracking-widest hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/10">VERIFY</button>
+                           <button onClick={() => handleUpdateLabelStatus(l.id, 'rejected')} className="py-3 bg-white/5 text-slate-500 font-black uppercase text-[9px] rounded-xl tracking-widest hover:text-white transition-all">REJECT</button>
+                        </div>
+                      </div>
+                    ))}
+
+                    {filtered.length > itemsPerPage && (
+                      <div className="col-span-full flex justify-center items-center gap-4 py-8 border-t border-white/5">
+                        <button 
+                          disabled={currentPage === 1}
+                          onClick={() => setCurrentPage(prev => prev - 1)}
+                          className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                        >
+                          PREVIOUS
+                        </button>
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                          PAGE {currentPage} OF {totalPages}
+                        </span>
+                        <button 
+                          disabled={currentPage === totalPages}
+                          onClick={() => setCurrentPage(prev => prev + 1)}
+                          className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                        >
+                          NEXT PAGE
+                        </button>
+                      </div>
+                    )}
+
+                    {filtered.length === 0 && (
+                      <div className="col-span-full py-24 text-center">
+                        <PlusCircle size={60} className="text-slate-800 m-auto mb-4 opacity-20" />
+                        <h3 className="text-lg font-black uppercase text-slate-500 mb-2">No Labels Matched</h3>
+                        <p className="text-slate-600 text-xs font-bold uppercase tracking-widest">Adjust your filters.</p>
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
+            </div>
+          </div>
+        ) : activeTab === 'users' ? (
+          <div className="space-y-6">
+            <div className="flex justify-between items-end">
+               <div>
+                 <h2 className="text-2xl lg:text-3xl font-black tracking-tight uppercase italic">Manage Users</h2>
+                 <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Review user accounts and KYC</p>
+               </div>
+               <div className="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em]">TOTAL: {allUsers.length}</div>
+            </div>
+
+            {/* Filters Section */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-black/20 p-6 rounded-[32px] border border-white/5">
+              <div className="relative">
+                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                <input 
+                  type="text" 
+                  placeholder="Search Users..." 
+                  value={searchQuery}
+                  onChange={(e) => {setSearchQuery(e.target.value); setCurrentPage(1);}}
+                  className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                />
+              </div>
+              <div>
+                <select 
+                  value={statusFilter}
+                  onChange={(e) => {setStatusFilter(e.target.value); setCurrentPage(1);}}
+                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all appearance-none cursor-pointer text-white"
+                >
+                  <option value="all" className="bg-black text-white">All KYC Status</option>
+                  <option value="verified" className="bg-black text-white">Verified</option>
+                  <option value="pending" className="bg-black text-white">Pending</option>
+                  <option value="rejected" className="bg-black text-white">Rejected</option>
+                </select>
+              </div>
+              <div className="md:col-span-2 flex gap-4">
+                <div className="flex-1 relative">
+                  <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">From</span>
+                  <input 
+                    type="date" 
+                    value={dateFrom}
+                    onChange={(e) => {setDateFrom(e.target.value); setCurrentPage(1);}}
+                    className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                  />
+                </div>
+                <div className="flex-1 relative">
+                  <span className="absolute left-4 top-1 text-[7px] font-black text-slate-600 uppercase">To</span>
+                  <input 
+                    type="date" 
+                    value={dateTo}
+                    onChange={(e) => {setDateTo(e.target.value); setCurrentPage(1);}}
+                    className="w-full pl-4 pr-4 py-3 pt-5 bg-white/5 border border-white/10 rounded-xl text-[10px] uppercase font-black tracking-widest outline-none focus:border-blue-500/50 transition-all text-white"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {(() => {
+                const filtered = allUsers.filter(u => {
+                  const matchesSearch = u.displayName?.toLowerCase().includes(searchQuery.toLowerCase()) || u.email?.toLowerCase().includes(searchQuery.toLowerCase());
+                  const matchesStatus = statusFilter === 'all' || u.kycStatus === statusFilter;
+                  const createdAt = u.createdAt?.seconds ? new Date(u.createdAt.seconds * 1000) : new Date();
+                  const matchesFrom = !dateFrom || createdAt >= new Date(dateFrom);
+                  const matchesTo = !dateTo || createdAt <= new Date(dateTo);
+                  return matchesSearch && matchesStatus && matchesFrom && matchesTo;
+                });
+                
+                const start = (currentPage - 1) * itemsPerPage;
+                const paginated = filtered.slice(start, start + itemsPerPage);
+                const totalPages = Math.ceil(filtered.length / itemsPerPage);
+
+                return (
+                  <>
+                    {paginated.map(u => (
+                      <div key={u.uid} className="p-8 rounded-[32px] bg-white/5 border border-white/5 flex flex-col group hover:border-blue-500/20 transition-all">
+                        <div className="flex items-center gap-4 mb-8">
+                          <div className="w-16 h-16 bg-white/5 rounded-2xl border border-white/10 overflow-hidden shrink-0">
+                            {u.headshotUrl ? (
+                              <img src={u.headshotUrl} className="w-full h-full object-cover" alt={u.displayName} />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center bg-blue-600 text-white font-black text-2xl">
+                                {u.displayName?.charAt(0)}
+                              </div>
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <h3 className="text-lg font-black uppercase tracking-tighter leading-tight truncate">{u.displayName}</h3>
+                            <div className={`text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-[0.2em] border w-fit mt-1 ${
+                              u.kycStatus === 'verified' ? 'text-green-500 border-green-500/20 bg-green-500/5' :
+                              u.kycStatus === 'pending' ? 'text-yellow-500 border-yellow-500/20 bg-yellow-500/5' :
+                              'text-red-500 border-red-500/20 bg-red-500/5'
+                            }`}>
+                              KYC: {u.kycStatus}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="space-y-4 mb-8">
+                          <div className="flex justify-between items-center text-[9px] uppercase font-bold tracking-widest text-slate-500">
+                             <span>Email</span>
+                             <span className="text-white truncate max-w-[150px] font-black">{u.email}</span>
+                          </div>
+                          <div className="flex justify-between items-center text-[9px] uppercase font-bold tracking-widest text-slate-500">
+                             <span>Role</span>
+                             <span className="text-white font-black">{u.role}</span>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 mt-auto">
+                           <button onClick={() => handleUpdateUserKYC(u.uid, 'verified')} className="py-3 bg-blue-600 text-white font-black uppercase text-[9px] rounded-xl tracking-widest hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/10">VERIFY</button>
+                           <button onClick={() => handleUpdateUserKYC(u.uid, 'rejected')} className="py-3 bg-white/5 text-slate-500 font-black uppercase text-[9px] rounded-xl tracking-widest hover:text-white transition-all">REJECT</button>
+                        </div>
+                      </div>
+                    ))}
+
+                    {filtered.length > itemsPerPage && (
+                      <div className="col-span-full flex justify-center items-center gap-4 py-8 border-t border-white/5">
+                        <button 
+                          disabled={currentPage === 1}
+                          onClick={() => setCurrentPage(prev => prev - 1)}
+                          className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                        >
+                          PREVIOUS
+                        </button>
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                          PAGE {currentPage} OF {totalPages}
+                        </span>
+                        <button 
+                          disabled={currentPage === totalPages}
+                          onClick={() => setCurrentPage(prev => prev + 1)}
+                          className="px-6 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all"
+                        >
+                          NEXT PAGE
+                        </button>
+                      </div>
+                    )}
+
+                    {filtered.length === 0 && (
+                      <div className="col-span-full py-24 text-center">
+                        <Users size={60} className="text-slate-800 m-auto mb-4 opacity-20" />
+                        <h3 className="text-lg font-black uppercase text-slate-500 mb-2">No Users Matched</h3>
+                        <p className="text-slate-600 text-xs font-bold uppercase tracking-widest">Adjust your filters.</p>
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
+            </div>
           </div>
         ) : (
           <div className="p-20 flex flex-col items-center justify-center bg-white/5 border border-white/5 rounded-[40px] text-center">
@@ -3140,12 +4242,12 @@ function LegendItem({ label, count, color }: { label: string; count: number; col
 
 function IntelCard({ label, value, color, prefix, suffix }: { label: string; value: number | string; color: string; prefix?: string; suffix?: string }) {
   return (
-    <div className="p-6 md:p-10 rounded-[30px] md:rounded-[40px] bg-white/5 border border-white/5 flex flex-col gap-3 md:gap-4 group hover:border-white/10 transition-all">
-      <div className="text-slate-400 uppercase text-[10px] md:text-[11px] font-black tracking-[0.2em]">{label}</div>
-      <div className={`text-4xl md:text-6xl font-black ${color} tracking-tighter flex items-baseline gap-1`}>
-        {prefix && <span className="text-xl md:text-2xl font-black opacity-50">{prefix}</span>}
+    <div className="p-6 rounded-[20px] bg-[#0c1222] border border-white/5 flex flex-col justify-between group hover:border-white/10 transition-all min-h-[120px]">
+      <div className="text-slate-500 uppercase text-[9px] font-black tracking-[0.15em]">{label}</div>
+      <div className={`text-4xl font-black ${color} tracking-tighter flex items-baseline gap-1 mt-auto`}>
+        {prefix && <span className="text-xl font-black opacity-50">{prefix}</span>}
         {value}
-        {suffix && <span className="text-xl md:text-2xl font-black opacity-50">{suffix}</span>}
+        {suffix && <span className="text-xl font-black opacity-50">{suffix}</span>}
       </div>
     </div>
   );
@@ -3154,8 +4256,8 @@ function IntelCard({ label, value, color, prefix, suffix }: { label: string; val
 function StatCard({ label, value, ringColor }: { label: string; value: string | number; ringColor: 'white' | 'yellow' | 'orange' }) {
   const colors = {
     white: 'border-white md:border-white/20',
-    yellow: 'border-emerald-500',
-    orange: 'border-emerald-600'
+    yellow: 'border-blue-500',
+    orange: 'border-blue-600'
   };
 
   return (
@@ -3187,7 +4289,7 @@ function DashboardStat({ label, value, icon }: { label: string; value: string | 
 function SupportLink({ icon, label }: { icon: React.ReactNode; label: string }) {
   return (
     <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-all cursor-pointer group">
-      <div className="text-slate-500 group-hover:text-emerald-500 transition-colors">{icon}</div>
+      <div className="text-slate-500 group-hover:text-blue-500 transition-colors">{icon}</div>
       <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 group-hover:text-white transition-colors">{label}</span>
       <ChevronRight size={14} className="ml-auto text-slate-700" />
     </div>
@@ -3204,14 +4306,14 @@ const AdminNavLink: React.FC<{
   return (
     <button 
       onClick={onClick}
-      className={`w-full p-4 flex items-center justify-between rounded-2xl transition-all ${active ? 'bg-emerald-500 text-black shadow-xl shadow-emerald-500/20' : 'text-slate-500 hover:text-white'}`}
+      className={`w-full p-4 flex items-center justify-between rounded-2xl transition-all ${active ? 'bg-blue-600 text-white shadow-xl shadow-blue-600/20' : 'text-slate-500 hover:text-white'}`}
     >
       <div className="flex items-center gap-4">
         {icon}
         <span className="text-xs font-black uppercase tracking-widest">{label}</span>
       </div>
       {count !== undefined && count > 0 && (
-        <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${active ? 'bg-black/10' : 'bg-emerald-500/20 text-emerald-500'}`}>
+        <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${active ? 'bg-black/10' : 'bg-blue-600/20 text-blue-500'}`}>
           {count}
         </span>
       )}

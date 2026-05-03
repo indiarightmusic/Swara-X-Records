@@ -1,19 +1,27 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
-import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
+import { getAuth } from 'firebase/auth';
+import { initializeFirestore, doc, getDocFromServer } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = initializeFirestore(app, {
+  experimentalForceLongPolling: true,
+}, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth();
 
 // Validation connection as per instructions
 async function testConnection() {
   try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
+    console.log("Testing Firestore connection to database:", firebaseConfig.firestoreDatabaseId);
+    const connectionDoc = await getDocFromServer(doc(db, 'test', 'connection'));
+    console.log("Firestore connection test successful.");
   } catch (error) {
-    if(error instanceof Error && error.message.includes('the client is offline')) {
-      console.error("Please check your Firebase configuration.");
+    console.error("Firestore connectivity check failed:", error);
+    if (error instanceof Error) {
+      if (error.message.includes('the client is offline') || error.message.includes('Could not reach Cloud Firestore backend')) {
+        console.error("CRITICAL: Could not reach Firestore backend. This often indicates a network issue or an incorrect database configuration (Database ID or Project ID).");
+        console.error("Please verify that the Firestore database is provisioned and the configuration in firebase-applet-config.json is correct.");
+      }
     }
   }
 }
