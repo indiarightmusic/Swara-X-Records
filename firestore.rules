@@ -1,0 +1,96 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Validation Blueprints
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'phoneNumber', 'role', 'kycStatus', 'aadhaarFrontUrl', 'aadhaarBackUrl', 'panUrl', 'headshotUrl', 'socialLink', 'createdAt']) &&
+             data.keys().size() == 12 && // Strict keys
+             data.uid == request.auth.uid &&
+             data.email == request.auth.token.email &&
+             (
+               (data.email == 'admin@swarax.com' && data.role == 'admin' && data.kycStatus == 'verified') ||
+               (data.role == 'user' && data.kycStatus == 'pending')
+             ) &&
+             data.createdAt == request.time;
+    }
+
+    function isValidRelease(data) {
+      return data.keys().hasAll(['userId', 'title', 'artist', 'labelName', 'productionYear', 'genre', 'subgenre', 'format', 'pLine', 'cLine', 'author', 'composer', 'isrc', 'upc', 'price', 'explicit', 'language', 'secondaryType', 'producer', 'publisher', 'youtubeContentId', 'stores', 'signature', 'status', 'audioUrl', 'artworkUrl', 'streams', 'earnings', 'createdAt']) &&
+             data.keys().size() == 29 &&
+             data.userId == request.auth.uid &&
+             data.title is string && data.title.size() <= 200 &&
+             data.artist is string && data.artist.size() <= 200 &&
+             data.labelName is string && data.labelName.size() <= 200 &&
+             data.productionYear is string && data.productionYear.size() <= 10 &&
+             data.genre is string && data.genre.size() <= 100 &&
+             data.format is string && data.format.size() <= 50 &&
+             data.pLine is string && data.pLine.size() <= 200 &&
+             data.cLine is string && data.cLine.size() <= 200 &&
+             data.author is string && data.author.size() <= 200 &&
+             data.composer is string && data.composer.size() <= 200 &&
+             data.price is string && data.price.size() <= 100 &&
+             data.explicit is bool &&
+             data.language is string && data.language.size() <= 100 &&
+             data.secondaryType is string && data.secondaryType.size() <= 100 &&
+             data.producer is string && data.producer.size() <= 200 &&
+             data.publisher is string && data.publisher.size() <= 200 &&
+             data.youtubeContentId is string && data.youtubeContentId.size() <= 10 &&
+             data.stores is list && data.stores.size() <= 50 &&
+             data.signature is string && data.signature.size() <= 500000 &&
+             data.status == 'pending' &&
+             data.streams == 0 &&
+             data.earnings == 0 &&
+             data.createdAt == request.time;
+    }
+
+    // Rules for Users
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      
+      allow create: if isSignedIn() && isValidUser(request.resource.data) && request.resource.data.role == 'user';
+      
+      allow update: if (isOwner(userId) && 
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'photoURL'])) || 
+        isAdmin();
+    }
+
+    // Rules for Releases
+    match /releases/{releaseId} {
+      allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      
+      allow create: if isSignedIn() && isValidRelease(request.resource.data);
+      
+      allow update: if (isSignedIn() && (
+        // User can update their own pending release
+        (resource.data.userId == request.auth.uid && resource.data.status == 'pending' && 
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'artist', 'labelName', 'productionYear', 'genre', 'subgenre', 'format', 'pLine', 'cLine', 'author', 'composer', 'isrc', 'upc', 'price', 'explicit', 'language', 'secondaryType', 'producer', 'publisher', 'youtubeContentId', 'stores', 'signature', 'audioUrl', 'artworkUrl']))
+      )) || isAdmin();
+      
+      allow delete: if isAdmin() || (resource.data.userId == request.auth.uid && resource.data.status == 'pending');
+    }
+  }
+}

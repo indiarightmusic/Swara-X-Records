@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with KYC and role-based access",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "kycStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "aadhaarFrontUrl": { "type": "string" },
+        "aadhaarBackUrl": { "type": "string" },
+        "panUrl": { "type": "string" },
+        "headshotUrl": { "type": "string" },
+        "socialLink": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phoneNumber", "role", "kycStatus", "headshotUrl", "socialLink"]
+    },
+    "Release": {
+      "title": "Release",
+      "description": "Music release metadata and status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "labelName": { "type": "string" },
+        "productionYear": { "type": "string" },
+        "genre": { "type": "string" },
+        "subgenre": { "type": "string" },
+        "format": { "type": "string" },
+        "pLine": { "type": "string" },
+        "cLine": { "type": "string" },
+        "author": { "type": "string" },
+        "composer": { "type": "string" },
+        "isrc": { "type": "string" },
+        "upc": { "type": "string" },
+        "price": { "type": "string" },
+        "explicit": { "type": "boolean" },
+        "language": { "type": "string" },
+        "secondaryType": { "type": "string" },
+        "producer": { "type": "string" },
+        "publisher": { "type": "string" },
+        "youtubeContentId": { "type": "string" },
+        "stores": { "type": "array", "items": { "type": "string" } },
+        "signature": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "audioUrl": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "streams": { "type": "number" },
+        "earnings": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "artist", "status", "genre", "format", "pLine", "cLine"]
+    },
+    "Label": {
+      "title": "Label",
+      "description": "Music label registration details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "labelName": { "type": "string" },
+        "youtubeUrl": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "signature": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "labelName", "signature", "status"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "releases/{releaseId}": {
+      "schema": "Release",
+      "description": "Music releases"
+    },
+    "labels/{labelId}": {
+      "schema": "Label",
+      "description": "Label registrations"
+    }
+  }
+}
