@@ -1,0 +1,166 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ArrowRight, Music, Play, Layers } from 'lucide-react';
+
+const faqs = [
+  { q: "What services do you offer?", a: "We provide comprehensive music distribution, YouTube CMS, copyright protection, artist management, and CRBT (Hello Tunes) services." },
+  { q: "What industries do you specialize in?", a: "We specialize solely in the music and entertainment industry, particularly focusing on independent artists and regional labels." },
+  { q: "Do you work with international clients?", a: "Yes, we distribute music globally and work with artists and labels worldwide." },
+  { q: "Can I see examples of your previous work?", a: "We manage catalogs for numerous top regional and independent artists. Please reach out to our team for specific case studies." },
+  { q: "Do You Offer Support?", a: "Absolutely. We provide dedicated support to all our artists to help resolve claims, manage channels, and optimize revenue." },
+  { q: "Do I have the option to choose which platforms my music is released on?", a: "Yes, you have full control over the platforms where your music is distributed." },
+  { q: "What are the payment methods for receiving revenue?", a: "We pay out earnings via Bank Transfer, UPI, and PayPal depending on your location and preference." },
+];
+
+function FaqItem({ number, question, answer }: { number: string, question: string, answer: string }) {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <div className="border-b border-white/10 py-6 group">
+      <button className="flex w-full items-center justify-between text-left focus:outline-none" onClick={() => setIsOpen(!isOpen)}>
+        <div className="flex gap-4 items-center">
+          <span className="text-white/60 font-mono text-sm">{number}.</span>
+          <span className="text-white text-sm md:text-base font-medium group-hover:text-pink-500 transition-colors">{question}</span>
+        </div>
+        <motion.div animate={{ rotate: isOpen ? 90 : 0 }}>
+          <ArrowRight size={18} className="text-white/50 group-hover:text-pink-500 transition-colors" />
+        </motion.div>
+      </button>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden"
+          >
+            <p className="pt-4 pb-2 text-slate-400 text-sm md:text-base pl-[2.25rem] leading-relaxed">
+              {answer}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function AppIconBox({ color, icon, label }: { color: string, icon: React.ReactNode, label?: React.ReactNode }) {
+  return (
+    <div className={`w-20 h-20 md:w-28 md:h-28 rounded-2xl md:rounded-3xl ${color} flex flex-col items-center justify-center shadow-xl overflow-hidden relative`}>
+      {icon}
+      {label && <div className="mt-2">{label}</div>}
+    </div>
+  );
+}
+
+export default function Faq() {
+  return (
+    <section id="faq" className="py-20 md:py-32 px-4 relative z-10 flex-1 overflow-hidden">
+      <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-indigo-900/10 rounded-full blur-[150px] pointer-events-none -translate-y-1/2"></div>
+      
+      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24 relative z-10">
+        {/* Left Column - Icons */}
+        <div className="lg:w-5/12 flex flex-col items-center lg:items-start">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex px-8 md:px-10 py-2.5 rounded-[40px] border border-white/20 bg-white/5 backdrop-blur-md mb-12 md:mb-16 shadow-lg leading-none"
+          >
+            <span className="text-sm font-bold text-white">Faq</span>
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-4 md:gap-6"
+          >
+            {/* Apple Music */}
+            <AppIconBox 
+              color="bg-[#FA243C]" 
+              icon={<Music size={48} className="text-white fill-white" />} 
+            />
+            {/* Spotify */}
+            <AppIconBox 
+              color="bg-[#1DB954]" 
+              icon={
+                <div className="flex flex-col gap-2 items-center justify-center transform -rotate-12">
+                  <div className="w-12 h-2.5 bg-black rounded-full mb-1"></div>
+                  <div className="w-10 h-2 bg-black rounded-full mb-1"></div>
+                  <div className="w-8 h-1.5 bg-black rounded-full"></div>
+                </div>
+              } 
+            />
+            {/* Deezer */}
+            <AppIconBox 
+              color="bg-[#121216]" 
+              icon={
+                <div className="flex flex-col items-center justify-center h-full w-full">
+                  <div className="flex items-end gap-[3px] mb-2">
+                    <div className="w-2.5 h-4 bg-[#FF0000]"></div>
+                    <div className="w-2.5 h-6 bg-[#FF9900]"></div>
+                    <div className="w-2.5 h-8 bg-[#00FF00]"></div>
+                    <div className="w-2.5 h-5 bg-[#00FFFF]"></div>
+                  </div>
+                </div>
+              }
+              label={<span className="text-white font-black tracking-tight text-sm">deezer</span>}
+            />
+            {/* Youtube Music */}
+            <AppIconBox 
+              color="bg-white" 
+              icon={
+                <div className="w-16 h-16 bg-[#FF0000] rounded-full flex items-center justify-center shadow-inner">
+                  <Play size={24} className="text-white fill-white ml-1" />
+                </div>
+              } 
+            />
+            {/* Tidal */}
+            <AppIconBox 
+              color="bg-[#111111]" 
+              icon={
+                <div className="grid grid-cols-3 gap-1.5 rotate-45 transform scale-125">
+                  <div className="w-2.5 h-2.5 bg-white"></div>
+                  <div className="w-2.5 h-2.5 bg-white"></div>
+                  <div className="w-2.5 h-2.5 bg-white"></div>
+                  <div className="w-2.5 h-2.5 bg-white col-start-2"></div>
+                </div>
+              } 
+            />
+            {/* Amazon Music */}
+            <AppIconBox 
+              color="bg-[#4a0bd1]" 
+              icon={
+                 <div className="flex flex-col items-center justify-center mt-3">
+                    <span className="text-3xl font-black text-white px-2">music</span>
+                    <svg viewBox="0 0 100 30" className="w-16 fill-[#00a8e1] -mt-1"><path d="M10,10 Q50,30 90,10 L85,5 Q50,23 15,5 Z" /></svg>
+                 </div>
+              } 
+            />
+          </motion.div>
+        </div>
+
+        {/* Right Column - Questions */}
+        <div className="lg:w-7/12 flex items-center">
+          <div className="flex flex-col w-full">
+            {faqs.map((faq, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <FaqItem
+                  number={`0${index + 1}`}
+                  question={faq.q}
+                  answer={faq.a}
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
