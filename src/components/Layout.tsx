@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { 
   Menu, X, Youtube, Music, Instagram, 
-  MapPin, Phone, Mail, Facebook, Twitter, Globe
+  MapPin, Phone, Mail, Facebook, Twitter, Globe, ArrowRight,
+  Home, Info, Zap, Star, HelpCircle, ShieldCheck, Send
 } from 'lucide-react';
 
 function NavPill({ label, path }: { label: string; path: string }) {
@@ -18,8 +19,10 @@ function NavPill({ label, path }: { label: string; path: string }) {
 
 function SocialBoxIcon({ icon }: { icon: React.ReactNode }) {
   return (
-    <div className="w-8 h-8 bg-[#facc15] rounded flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
-      {icon}
+    <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center hover:bg-pink-500/20 hover:text-pink-500 hover:border-pink-500/50 hover:scale-110 transition-all cursor-pointer group">
+      <div className="text-white/40 group-hover:text-pink-500 transition-colors">
+        {icon}
+      </div>
     </div>
   );
 }
@@ -64,7 +67,7 @@ export default function Layout() {
           </div>
 
           <div className="flex items-center gap-4">
-            <a href="https://wa.me/917488846972" target="_blank" rel="noopener noreferrer" className="hidden sm:flex items-center gap-2 bg-pink-600 text-white px-6 md:px-10 py-3 md:py-3.5 rounded-xl font-black text-[10px] md:text-xs shadow-xl shadow-pink-600/20 hover:scale-105 transition-all uppercase tracking-widest">
+            <a href="https://wa.me/919576314550" target="_blank" rel="noopener noreferrer" className="hidden sm:flex items-center gap-2 bg-pink-600 text-white px-6 md:px-10 py-3 md:py-3.5 rounded-xl font-black text-[10px] md:text-xs shadow-xl shadow-pink-600/20 hover:scale-105 transition-all uppercase tracking-widest">
               JOIN THE LABEL
             </a>
             <button className="md:hidden p-2 text-white bg-white/5 rounded-xl border border-white/10" onClick={() => setIsMenuOpen(!isMenuOpen)}>
@@ -73,17 +76,61 @@ export default function Layout() {
           </div>
         </div>
 
-        {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-3xl border-b border-white/10 p-6 flex flex-col gap-6 shadow-2xl">
-            <Link to="/" onClick={() => setIsMenuOpen(false)} className="text-left font-black tracking-widest text-xs py-2">HOME</Link>
-            <Link to="/about" onClick={() => setIsMenuOpen(false)} className="text-left font-black tracking-widest text-xs py-2">ABOUT</Link>
-            <Link to="/services" onClick={() => setIsMenuOpen(false)} className="text-left font-black tracking-widest text-xs py-2">SERVICES</Link>
-            <Link to="/features" onClick={() => setIsMenuOpen(false)} className="text-left font-black tracking-widest text-xs py-2">FEATURES</Link>
-            <Link to="/faq" onClick={() => setIsMenuOpen(false)} className="text-left font-black tracking-widest text-xs py-2">FAQ</Link>
-            <Link to="/provided-by" onClick={() => setIsMenuOpen(false)} className="text-left font-black tracking-widest text-xs py-2">PROVIDED BY</Link>
-            <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="text-left font-black tracking-widest text-xs py-2">CONTACT</Link>
-          </div>
-        )}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div 
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="md:hidden absolute top-full left-0 w-full bg-[#0b0510]/95 backdrop-blur-2xl border-y border-white/5 p-8 flex flex-col gap-0 shadow-2xl overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-64 h-64 bg-pink-600/10 rounded-full blur-[80px] -z-10 pointer-events-none" />
+              
+              {[
+                { label: "HOME", path: "/", icon: <Home size={14} /> },
+                { label: "ABOUT", path: "/about", icon: <Info size={14} /> },
+                { label: "SERVICES", path: "/services", icon: <Zap size={14} /> },
+                { label: "FEATURES", path: "/features", icon: <Star size={14} /> },
+                { label: "FAQ", path: "/faq", icon: <HelpCircle size={14} /> },
+                { label: "PROVIDED BY", path: "/provided-by", icon: <ShieldCheck size={14} /> },
+                { label: "CONTACT", path: "/contact", icon: <Send size={14} /> }
+              ].map((item, index) => (
+                <motion.div
+                  key={item.path}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.05 }}
+                >
+                  <Link 
+                    to={item.path} 
+                    onClick={() => setIsMenuOpen(false)} 
+                    className="flex items-center justify-between group py-4 border-b border-white/5 last:border-0"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/40 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                        {item.icon}
+                      </div>
+                      <span className="font-black tracking-[0.2em] text-[10px] text-white/70 group-hover:text-pink-500 transition-colors uppercase">{item.label}</span>
+                    </div>
+                    <ArrowRight size={14} className="text-pink-500 opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1 duration-300" />
+                  </Link>
+                </motion.div>
+              ))}
+              
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+                className="mt-6 pt-6"
+              >
+                <a href="https://wa.me/919576314550" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-gradient-to-r from-pink-600 to-purple-600 text-white px-6 py-4 rounded-xl font-black text-[10px] shadow-xl shadow-pink-600/20 uppercase tracking-[0.2em]">
+                  JOIN THE LABEL
+                </a>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       <main className={`w-full relative z-10 flex flex-col min-h-[calc(100vh-400px)] ${location.pathname !== '/' ? 'pt-24' : ''}`}>
@@ -91,20 +138,24 @@ export default function Layout() {
       </main>
 
       <footer className="bg-[#0b0510] py-20 px-4 border-t border-white/5 relative z-10 overflow-hidden mt-auto">
+        {/* Footer Glow Effects */}
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-pink-600/10 rounded-full blur-[120px] pointer-events-none -translate-y-1/2 translate-x-1/4"></div>
+        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-indigo-600/5 rounded-full blur-[100px] pointer-events-none translate-y-1/2 -translate-x-1/4"></div>
+        
         <motion.div 
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 lg:gap-12 text-left"
+          className="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 lg:gap-12 text-center md:text-left relative z-10"
         >
-          <div className="flex flex-col items-start">
+          <div className="flex flex-col items-center md:items-start">
             <span className="text-3xl font-black tracking-tighter uppercase text-white italic">SWARA X <span className="text-pink-500">RECORDS<sup>®</sup></span></span>
             <p className="text-slate-400 mt-6 text-sm leading-relaxed mb-6">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.
             </p>
             
-            <div className="flex flex-wrap gap-4 items-center mb-8">
+            <div className="flex flex-wrap gap-4 items-center justify-center md:justify-start mb-8">
               <div className="flex items-center gap-2">
                 <Youtube size={32} className="text-red-600" />
                 <div className="flex flex-col">
@@ -123,53 +174,135 @@ export default function Layout() {
               </div>
             </div>
 
-            <div className="flex gap-2">
-              <SocialBoxIcon icon={<Facebook size={16} className="text-black" />} />
-              <SocialBoxIcon icon={<Instagram size={16} className="text-black" />} />
-              <SocialBoxIcon icon={<Mail size={16} className="text-black" />} />
-              <SocialBoxIcon icon={<Twitter size={16} className="text-black" />} />
+            <div className="flex gap-3 justify-center md:justify-start">
+              <SocialBoxIcon icon={<Facebook size={18} />} />
+              <SocialBoxIcon icon={<Instagram size={18} />} />
+              <SocialBoxIcon icon={<Twitter size={18} />} />
+              <SocialBoxIcon icon={<Youtube size={18} />} />
             </div>
           </div>
 
           <div>
             <h4 className="font-bold text-white mb-6 text-lg tracking-tight">Resources</h4>
             <ul className="space-y-4 text-slate-300 text-sm font-medium">
-              <li><Link to="/about" className="hover:text-pink-500 cursor-pointer transition-colors">About Us</Link></li>
-              <li><Link to="/services" className="hover:text-pink-500 cursor-pointer transition-colors">Services</Link></li>
-              <li><Link to="/contact" className="hover:text-pink-500 cursor-pointer transition-colors">Contact Us</Link></li>
-              <li><Link to="/faq" className="hover:text-pink-500 cursor-pointer transition-colors">FAQs</Link></li>
-              <li><Link to="/provided-by" className="hover:text-pink-500 cursor-pointer transition-colors">Provided By</Link></li>
+              <li>
+                <Link to="/about" className="flex items-center justify-center md:justify-start gap-3 group hover:text-pink-500 cursor-pointer transition-colors">
+                  <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                    <Info size={12} />
+                  </div>
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="flex items-center justify-center md:justify-start gap-3 group hover:text-pink-500 cursor-pointer transition-colors">
+                  <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                    <Zap size={12} />
+                  </div>
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="flex items-center justify-center md:justify-start gap-3 group hover:text-pink-500 cursor-pointer transition-colors">
+                  <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                    <Send size={12} />
+                  </div>
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq" className="flex items-center justify-center md:justify-start gap-3 group hover:text-pink-500 cursor-pointer transition-colors">
+                  <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                    <HelpCircle size={12} />
+                  </div>
+                  FAQs
+                </Link>
+              </li>
+              <li>
+                <Link to="/provided-by" className="flex items-center justify-center md:justify-start gap-3 group hover:text-pink-500 cursor-pointer transition-colors">
+                  <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                    <ShieldCheck size={12} />
+                  </div>
+                  Provided By
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-bold text-white mb-6 text-lg tracking-tight">Our Services</h4>
             <ul className="space-y-4 text-slate-300 text-sm font-medium">
-              <li><Link to="/services" className="hover:text-pink-500 cursor-pointer transition-colors">Youtube MCN Services</Link></li>
-              <li><Link to="/services" className="hover:text-pink-500 cursor-pointer transition-colors">Song Distribution</Link></li>
-              <li><Link to="/services" className="hover:text-pink-500 cursor-pointer transition-colors">Artist Management</Link></li>
-              <li><Link to="/services" className="hover:text-pink-500 cursor-pointer transition-colors">Copyright Protection</Link></li>
-              <li><Link to="/services" className="hover:text-pink-500 cursor-pointer transition-colors">CRBT & Hello Tunes</Link></li>
+              <li>
+                <Link to="/services" className="flex items-center justify-center md:justify-start gap-3 group hover:text-pink-500 cursor-pointer transition-colors">
+                  <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                    <Youtube size={12} />
+                  </div>
+                  Youtube MCN Services
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="flex items-center justify-center md:justify-start gap-3 group hover:text-pink-500 cursor-pointer transition-colors">
+                  <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                    <Music size={12} />
+                  </div>
+                  Song Distribution
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="flex items-center justify-center md:justify-start gap-3 group hover:text-pink-500 cursor-pointer transition-colors">
+                  <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                    <Star size={12} />
+                  </div>
+                  Artist Management
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="flex items-center justify-center md:justify-start gap-3 group hover:text-pink-500 cursor-pointer transition-colors">
+                  <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                    <Globe size={12} />
+                  </div>
+                  Copyright Protection
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="flex items-center justify-center md:justify-start gap-3 group hover:text-pink-500 cursor-pointer transition-colors">
+                  <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all">
+                    <Zap size={12} />
+                  </div>
+                  CRBT & Hello Tunes
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-bold text-white mb-6 text-lg tracking-tight">Contact Us</h4>
-            <ul className="space-y-4 text-slate-300 text-sm font-bold mb-6">
-              <li className="flex gap-3">
-                <MapPin size={18} className="text-[#facc15] shrink-0 mt-0.5" />
-                <span>Laxmi Nagar New Delhi, 110092</span>
+            <ul className="space-y-4 text-slate-300 text-sm font-medium flex flex-col items-center md:items-start">
+              <li>
+                <div className="flex items-center justify-center md:justify-start gap-3 group">
+                   <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all shrink-0">
+                    <MapPin size={12} />
+                  </div>
+                  <span className="group-hover:text-pink-500 transition-colors">Laxmi Nagar New Delhi, 110092</span>
+                </div>
               </li>
-              <li className="flex gap-3 items-center">
-                <Mail size={18} className="text-[#facc15] shrink-0" />
-                <span>info@swaraxrecords.com</span>
+              <li>
+                <div className="flex items-center justify-center md:justify-start gap-3 group">
+                   <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all shrink-0">
+                    <Mail size={12} />
+                  </div>
+                  <span className="group-hover:text-pink-500 transition-colors">info@swaraxrecords.com</span>
+                </div>
               </li>
-              <li className="flex gap-3 items-center">
-                <Phone size={18} className="text-[#facc15] shrink-0" />
-                <span>+91 9576314550, +91 7488846972</span>
+              <li>
+                <div className="flex items-center justify-center md:justify-start gap-3 group">
+                   <div className="w-6 h-6 rounded-md bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-pink-500/20 group-hover:text-pink-500 transition-all shrink-0">
+                    <Phone size={12} />
+                  </div>
+                  <span className="group-hover:text-pink-500 transition-colors">+91 9576314550</span>
+                </div>
               </li>
             </ul>
-            <div className="w-full h-32 rounded border border-white/10 overflow-hidden bg-white/5">
+            <div className="mt-6 w-full h-24 rounded-xl border border-white/10 overflow-hidden bg-white/5 opacity-80 hover:opacity-100 transition-opacity">
               <iframe 
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112036.56847040432!2d77.199026!3d28.6318538!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd0000000000%3A0x2a2c16d4e13bb223!2sLaxmi%20Nagar%2C%20Delhi!5e0!3m2!1sen!2sin!4v1715000000000!5m2!1sen!2sin" 
                 width="100%" 

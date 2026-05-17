@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Music, Youtube, Play, Instagram } from 'lucide-react';
+import { Music, Youtube, Play, Instagram, Globe, BarChart3, CheckCircle2, Phone } from 'lucide-react';
 import About from './About';
 import Services from './Services';
 import Features from './Features';
@@ -34,166 +34,224 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/40"></div>
         </div>
 
-        <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 items-center gap-12 md:gap-16 lg:gap-20 relative z-10">
-          <div className="text-center lg:text-left flex flex-col items-center lg:items-start">
+        <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 items-center gap-12 md:gap-16 lg:gap-32 relative z-10">
+          <div className="text-center lg:text-left flex flex-col items-center lg:items-start lg:pr-10">
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, ease: "easeOut" }}
-              className="flex items-center justify-center lg:justify-start gap-3 mb-6 md:mb-8 w-full"
+              className="flex items-center justify-center lg:justify-start gap-4 mb-8 md:mb-12 w-full"
             >
-              <div className="hidden lg:block h-[2px] w-8 md:w-12 bg-pink-600"></div>
-              <span className="text-pink-500 font-black tracking-[0.5em] text-[10px] uppercase">Official Artist Distribution Portal</span>
-              <div className="hidden lg:block h-[2px] w-8 md:w-12 bg-pink-600"></div>
+              <div className="h-[1px] w-6 md:w-16 bg-gradient-to-r from-pink-600 to-transparent"></div>
+              <span className="text-pink-500 font-black tracking-[0.1em] md:tracking-[0.2em] text-[8px] md:text-[11px] uppercase bg-pink-500/10 px-3 md:px-4 py-1.5 rounded-full border border-pink-500/20 backdrop-blur-sm whitespace-nowrap">FREE MUSIC DISTRIBUTION</span>
             </motion.div>
+            
             <motion.h1 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-[85px] font-black mb-6 md:mb-8 leading-[0.9] tracking-tighter uppercase italic w-full text-center lg:text-left flex flex-col items-center lg:items-start"
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-[90px] xl:text-[105px] font-black mb-10 md:mb-14 leading-[0.8] sm:leading-[0.85] tracking-tighter uppercase italic w-full text-center lg:text-left flex flex-col items-center lg:items-start"
             >
-              <div className="w-full max-w-[500px] flex justify-center mb-2 lg:mb-4">
-                <span 
-                  className="inline-block text-7xl sm:text-8xl md:text-9xl lg:text-[130px] font-black text-white uppercase italic"
-                  style={{ textShadow: "0 0 30px rgba(219,39,119,0.8), 0 0 60px rgba(219,39,119,0.5)" }}
-                >
-                  FREE
+              <div className="w-full flex justify-center lg:justify-start mb-2 sm:mb-4 lg:mb-6">
+                <div className="relative group">
+                  <span className="relative z-10 inline-block text-8xl sm:text-9xl lg:text-[150px] font-black text-white uppercase italic leading-none drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]">
+                    FREE
+                  </span>
+                  <div className="absolute -inset-4 sm:inset-6 bg-gradient-to-tr from-pink-600/40 to-purple-600/40 blur-2xl sm:blur-3xl rounded-full -z-10 animate-pulse"></div>
+                  <motion.div 
+                    initial={{ rotate: 6 }}
+                    whileHover={{ scale: 1.1, rotate: 0 }}
+                    className="absolute -bottom-1 -right-4 sm:-right-8 md:-right-12 bg-pink-500 text-white text-[8px] md:text-[11px] font-black px-2 py-0.5 md:px-5 md:py-2 rounded-md sm:rounded-lg shadow-2xl border border-white/20 uppercase tracking-widest z-20"
+                  >
+                    Forever
+                  </motion.div>
+                </div>
+              </div>
+              
+              <div className="flex flex-col gap-1 lg:gap-3">
+                <span className="inline-block text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.3)] md:[-webkit-text-stroke:2px_rgba(255,255,255,0.3)] opacity-80">GLOBAL</span>
+                <div className="flex items-center justify-center lg:justify-start gap-4">
+                  <span className="text-white">MUSIC</span>
+                  <div className="h-[6px] md:h-[12px] w-20 md:w-40 bg-white/5 rounded-full relative overflow-hidden border border-white/10 mt-1">
+                    <motion.div 
+                      animate={{ x: ['-100%', '100%'] }}
+                      transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-pink-500 to-transparent w-1/2"
+                    />
+                  </div>
+                </div>
+                <span className="text-pink-500 relative inline-block">
+                  DISTRIBUTION
+                  <motion.span 
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.8, delay: 1 }}
+                    className="absolute -bottom-1 md:-bottom-4 left-0 w-full h-1 md:h-2 bg-pink-600/60 rounded-full blur-[2px] origin-left"
+                  />
+                  <div className="absolute -top-8 md:-top-12 -right-8 md:-right-12 w-14 md:w-20 h-14 md:h-20 flex items-center justify-center">
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                      className="w-full h-full border border-dashed border-pink-500/20 rounded-full flex items-center justify-center p-1 md:p-2"
+                    >
+                       <span className="text-[6px] md:text-[8px] font-black text-pink-500/40 uppercase tracking-tighter text-center">SWARA X • DISTRIBUTION •</span>
+                    </motion.div>
+                  </div>
                 </span>
               </div>
-              GLOBAL MUSIC <br />
-              <span className="text-pink-500">DISTRIBUTION</span>
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-              className="text-slate-400 text-sm md:text-base max-w-lg mb-10 md:mb-12 leading-relaxed"
+              className="text-slate-400 text-xs sm:text-sm md:text-base max-w-lg mb-12 md:mb-16 leading-relaxed mx-auto lg:mx-0 font-medium"
             >
               Release your tracks on Spotify, Apple Music, YouTube, and other top platforms — all while keeping full rights and 100% of your earnings.
               <br className="hidden md:block" />
-              No hidden fees, no middlemen — just pure creative control and global reach. Whether you’re an emerging artist or an established name, we empower you to grow your audience, monetize your music, and stay truly independent.
+              Join the new generation of independent artists with professional distribution and real-time analytics.
             </motion.p>
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
-              className="flex justify-center lg:justify-start w-full max-w-[500px]"
+              className="flex flex-row flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-8 w-full"
             >
-              <motion.a 
-                href="tel:+917488846972" 
-                animate={{ 
-                  scale: [1, 1.05, 1],
-                  boxShadow: [
-                    "0px 0px 0px 0px rgba(255,255,255,0.4)",
-                    "0px 0px 0px 15px rgba(255,255,255,0)",
-                    "0px 0px 0px 0px rgba(255,255,255,0)"
-                  ]
-                }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-                className="bg-white text-black px-12 py-5 rounded-2xl flex items-center justify-center gap-2 font-black text-sm lg:text-base shadow-xl w-full sm:w-auto text-center"
-              >
-                CALL NOW
-              </motion.a>
+              <div className="relative group flex justify-center lg:justify-start">
+                <div className="absolute -inset-1 bg-gradient-to-r from-pink-600 to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                <motion.a 
+                  href="tel:+919576314550" 
+                  className="relative bg-white text-black hover:bg-black hover:text-white px-5 py-2.5 sm:px-10 sm:py-5 rounded-xl sm:rounded-2xl flex items-center justify-center gap-2 sm:gap-3 font-black text-[8px] sm:text-base shadow-2xl w-fit text-center transition-all duration-500 border border-white/20 uppercase tracking-[0.15em] sm:tracking-[0.2em]"
+                >
+                  <span>CALL NOW</span>
+                  <Phone size={10} className="sm:w-[18px] sm:h-[18px]" />
+                </motion.a>
+              </div>
+
+              <div className="flex items-center justify-center gap-2 sm:gap-3 px-3 py-2 sm:px-6 sm:py-4 rounded-xl sm:rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl">
+                <div className="flex -space-x-2 sm:-space-x-2.5">
+                   {[7, 8, 9].map(i => (
+                     <div key={i} className="w-6 h-6 sm:w-10 sm:h-10 rounded-full border-2 border-[#05010a] bg-slate-700 overflow-hidden shadow-lg">
+                       <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=user${i}`} alt="User" referrerPolicy="no-referrer" />
+                     </div>
+                   ))}
+                </div>
+                <div className="h-5 sm:h-8 w-px bg-white/10 mx-0.5 sm:mx-2"></div>
+                <div className="text-[8px] sm:text-[11px] font-bold text-white/50 leading-tight uppercase tracking-[0.1em] sm:tracking-[0.2em]">
+                  <span className="text-white block">5k+ Artists</span>
+                  Global Trust
+                </div>
+              </div>
             </motion.div>
           </div>
 
-          <div className="hidden lg:block relative h-[500px]">
-            <motion.div 
-              animate={{ rotate: 360 }}
-              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 z-20 opacity-50 hover:opacity-100 transition-opacity duration-500"
-            >
-              {[
-                { 
-                  icon: (
-                    <div className="flex flex-col gap-1 items-center justify-center transform -rotate-12 w-6 h-6">
-                      <div className="w-5 h-1 bg-black rounded-full mb-px"></div>
-                      <div className="w-4 h-[3px] bg-black rounded-full mb-px"></div>
-                      <div className="w-3 h-[2px] bg-black rounded-full"></div>
-                    </div>
-                  ), 
-                  color: "bg-[#1DB954]", label: "Spotify" 
-                },
-                { icon: <Music size={20} className="text-white fill-white" />, color: "bg-[#FA243C]", label: "Apple Music" },
-                { 
-                  icon: (
-                    <div className="w-6 h-6 bg-[#FF0000] rounded-full flex items-center justify-center shadow-inner">
-                      <Play size={10} className="text-white fill-white ml-[1px]" />
-                    </div>
-                  ), 
-                  color: "bg-white", label: "YouTube" 
-                },
-                { 
-                  icon: (
-                    <div className="flex flex-col items-center justify-center w-6 h-6">
-                      <div className="flex items-end gap-[1.5px] mt-1">
-                        <div className="w-1 h-2 bg-[#FF0000]"></div>
-                        <div className="w-1 h-3 bg-[#FF9900]"></div>
-                        <div className="w-1 h-4 bg-[#00FF00]"></div>
-                        <div className="w-1 h-2.5 bg-[#00FFFF]"></div>
-                      </div>
-                    </div>
-                  ), 
-                  color: "bg-[#121216]", label: "Deezer" 
-                },
-                { 
-                  icon: (
-                     <div className="flex flex-col items-center justify-center w-6 h-6">
-                        <span className="text-[10px] font-black text-white leading-none mt-2">music</span>
-                        <svg viewBox="0 0 100 30" className="w-[18px] fill-[#00a8e1] -mt-[2px]"><path d="M10,10 Q50,30 90,10 L85,5 Q50,23 15,5 Z" /></svg>
-                     </div>
-                  ), 
-                  color: "bg-[#4a0bd1]", label: "Amazon" 
-                },
-                { 
-                  icon: (
-                    <div className="grid grid-cols-3 gap-[2px] rotate-45 transform w-5 h-5 place-content-center">
-                      <div className="w-1.5 h-1.5 bg-white"></div>
-                      <div className="w-1.5 h-1.5 bg-white"></div>
-                      <div className="w-1.5 h-1.5 bg-white"></div>
-                      <div className="w-1.5 h-1.5 bg-white col-start-2"></div>
-                    </div>
-                  ),
-                  color: "bg-[#111111]", label: "Tidal" 
-                },
-                { icon: <div className="w-6 h-6 flex items-center justify-center"><span className="font-black text-white text-base leading-none">S</span></div>, color: "bg-[#00C7F2]", label: "Saavn" },
-                { icon: <Music size={20} className="text-white" />, color: "bg-[#ed3237]", label: "Wynk" },
-                { icon: <Instagram size={20} className="text-white" />, color: "bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]", label: "Instagram" },
-                { icon: <div className="w-6 h-6 flex items-center justify-center"><span className="font-black text-white text-base leading-none italic pr-1">R</span></div>, color: "bg-[#000000]", label: "Resso" },
-              ].map((item, i, arr) => {
-                const angle = (i * 360) / arr.length;
-                return (
-                  <div
-                    key={i}
-                    className="absolute top-1/2 left-1/2"
-                    style={{
-                      transform: `translate(-50%, -50%) rotate(${angle}deg) translate(0, -180px)`,
-                    }}
-                  >
-                    <motion.div
-                      animate={{ rotate: -360 }}
-                      transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                      style={{ transformOrigin: 'center center' }}
-                    >
-                      <motion.div
-                        whileHover={{ scale: 1.25, rotate: 5 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                        className="flex flex-col items-center gap-2 cursor-pointer group"
-                      >
-                        <div className={`p-4 rounded-2xl ${item.color} bg-opacity-30 backdrop-blur-md border border-white/20 shadow-2xl flex items-center justify-center group-hover:bg-opacity-80 transition-all`}>
-                          <div className="text-white scale-125">{item.icon}</div>
-                        </div>
-                      </motion.div>
-                    </motion.div>
-                  </div>
-                );
-              })}
-            </motion.div>
+          <div className="hidden lg:flex items-center justify-end relative min-h-[650px] w-full">
+            {/* Background dynamic glow */}
+            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[500px] bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-blue-500/20 blur-[140px] rounded-full animate-pulse"></div>
+            
+            <div className="relative w-full max-w-[500px]">
+              {/* Dynamic Floating Store Badges */}
+              <motion.div 
+                animate={{ y: [0, -15, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-12 -left-8 z-30 bg-black/60 backdrop-blur-xl border border-white/20 p-4 rounded-2xl flex items-center gap-3 shadow-2xl"
+              >
+                <div className="w-10 h-10 bg-[#1DB954] rounded-xl flex items-center justify-center shadow-lg shadow-[#1DB954]/20">
+                  <Play size={18} className="text-white fill-white" />
+                </div>
+                <div>
+                  <div className="text-white font-black text-xs italic uppercase">Trending Now</div>
+                  <div className="text-pink-500 text-[10px] font-bold">Spotify Global</div>
+                </div>
+              </motion.div>
 
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-yellow-600/5 rounded-full flex items-center justify-center border border-white/5 animate-pulse z-10">
-              <div className="w-56 h-56 bg-pink-600/10 rounded-full flex items-center justify-center backdrop-blur-3xl border border-white/10">
-                <Music size={100} className="text-pink-400 opacity-80" />
-              </div>
+              <motion.div 
+                animate={{ y: [0, 15, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="absolute -bottom-6 -right-4 z-30 bg-white/10 backdrop-blur-2xl border border-white/20 px-5 py-4 rounded-full flex items-center gap-4 shadow-2xl"
+              >
+                <div className="flex -space-x-3">
+                  {[4, 5, 6].map(i => (
+                    <div key={i} className="w-8 h-8 rounded-full border-2 border-black bg-slate-800 overflow-hidden">
+                      <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=fans${i}`} alt="Fan" referrerPolicy="no-referrer" />
+                    </div>
+                  ))}
+                </div>
+                <div className="text-white font-black text-[10px] uppercase tracking-widest whitespace-nowrap">New Fans +1.2k</div>
+              </motion.div>
+
+              {/* Main Dashboard Card */}
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, ease: "easeOut" }}
+                className="bg-gradient-to-br from-[#111]/90 to-[#000]/95 backdrop-blur-3xl border border-white/10 rounded-[3rem] p-10 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.8)] relative overflow-hidden group"
+              >
+                {/* Decorative Internal Glow */}
+                <div className="absolute top-0 right-0 w-40 h-40 bg-pink-600/10 blur-[80px] group-hover:bg-pink-600/20 transition-all duration-700"></div>
+
+                <div className="flex justify-between items-start mb-12">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                       <span className="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+                       <span className="text-pink-500 font-bold text-[10px] uppercase tracking-[0.4em]">Live Revenue Stream</span>
+                    </div>
+                    <h3 className="text-3xl font-black text-white italic uppercase tracking-tighter">SWARA X <span className="text-pink-500">PRO</span></h3>
+                  </div>
+                  <motion.div 
+                    whileHover={{ rotate: 90 }}
+                    className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer hover:bg-white/10"
+                  >
+                    <BarChart3 className="text-white" size={24} />
+                  </motion.div>
+                </div>
+
+                <div className="grid grid-cols-12 gap-2 items-end h-44 mb-10 px-2">
+                  {[60, 40, 80, 50, 100, 70, 90, 60, 85, 110, 75, 95, 65, 80, 100].map((h, i) => (
+                    <motion.div 
+                      key={i}
+                      initial={{ height: 0 }}
+                      animate={{ height: `${(h/110) * 100}%` }}
+                      transition={{ duration: 1.5, delay: 0.5 + (i * 0.05), ease: [0.33, 1, 0.68, 1] }}
+                      className={`col-span-1 min-w-[4px] rounded-t-full transition-all duration-500 ${i === 9 ? 'bg-pink-500 shadow-[0_0_20px_rgba(236,72,153,0.5)]' : 'bg-white/10 group-hover:bg-white/20'}`}
+                    />
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-2 gap-8 pt-8 border-t border-white/5">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-white/40 text-[10px] font-black uppercase tracking-widest">Global Payout</span>
+                    <span className="text-2xl md:text-3xl font-black text-white italic tracking-tighter">$12,450.00</span>
+                  </div>
+                  <div className="flex flex-col items-end gap-1">
+                    <span className="text-white/40 text-[10px] font-black uppercase tracking-widest">Active Contracts</span>
+                    <div className="flex gap-1">
+                       {[Globe, Music, Youtube].map((Icon, i) => (
+                         <div key={i} className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 text-white/60">
+                           <Icon size={14} />
+                         </div>
+                       ))}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Floating Stat Pills */}
+              <motion.div 
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1.8 }}
+                className="absolute top-1/4 -right-20 bg-gradient-to-r from-blue-600 to-indigo-600 p-5 rounded-[2rem] shadow-2xl border border-white/20 hidden xl:block"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <CheckCircle2 className="text-white" size={20} />
+                  </div>
+                  <div className="pr-4">
+                    <div className="text-white/80 text-[10px] font-bold uppercase">Identity</div>
+                    <div className="text-white font-black text-sm italic">VERIFIED</div>
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </div>
         </div>

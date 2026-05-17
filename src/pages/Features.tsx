@@ -18,7 +18,7 @@ function FeatureItem({ icon, title, desc, align }: { icon: React.ReactNode; titl
 
 export default function Features() {
   return (
-    <section id="features" className="py-20 md:py-32 px-4 relative z-10 overflow-hidden flex-1">
+    <section id="features" className="pt-16 pb-8 md:py-32 px-4 relative z-10 overflow-hidden flex-1">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-3 items-center gap-12 lg:gap-20">
           <div className="space-y-12 md:space-y-16 order-2 lg:order-1">
